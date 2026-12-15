@@ -668,7 +668,7 @@ sup {
         left: 50%;
         right: auto;
         transform: translateX(-50%);
-        background: rgba(0, 0, 0, 0.8);
+        background: #000;
         padding: 8px 20px;
         border-radius: 30px;
         border: 1px solid var(--yellow);
@@ -731,6 +731,20 @@ sup {
     .foldBottom {
         transform: rotateX(60deg);
     }
+    /* Scrolled text fades out before it reaches the icon bar (bar: 16 to 58px). */
+    .all::before {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 92px;
+        background: linear-gradient(to bottom, #000 62%, rgba(0, 0, 0, 0));
+        pointer-events: none;
+        z-index: 1;
+        /* Own layer: otherwise it can be painted under the 3D strip. */
+        will-change: transform;
+    }
     /* The strip fades into space at the bottom edge. Painted over it (cheaper
        than a mask on a scrolling layer); fixed, so it follows the address bar. */
     .all::after {
@@ -743,6 +757,8 @@ sup {
         height: 11svh;
         background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55) 45%, #000 92%);
         pointer-events: none;
+        z-index: 1;
+        will-change: transform;
     }
 }
 
