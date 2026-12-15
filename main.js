@@ -18,6 +18,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 1000);
     }
 
+    // --- Framed inside Rohan's Room -------------------------------------
+    // Keys pressed in here never reach the page that frames this one, so
+    // pass Escape up to it ("back to the room"). Only when framed, and only
+    // to the room itself: add its live address here once it is deployed.
+    const ROOM_ORIGINS = ['http://localhost:5173'];
+    if (window.parent !== window) {
+        const framedBy = window.location.ancestorOrigins && window.location.ancestorOrigins[0]
+            || (document.referrer && new URL(document.referrer).origin);
+        if (ROOM_ORIGINS.includes(framedBy)) {
+            document.addEventListener('keydown', (e) => {
+                if (e.key !== 'Escape' || e.defaultPrevented) return;
+                window.parent.postMessage({ type: 'cvprofile:escape' }, framedBy);
+            });
+        }
+    }
+
     // --- Toast ----------------------------------------------------------
     const toast = document.getElementById('toast');
     let toastTimer;
