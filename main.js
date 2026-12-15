@@ -54,47 +54,6 @@ document.addEventListener('DOMContentLoaded', () => {
             .catch(() => { window.location.href = `mailto:${EMAIL}`; });
     });
 
-    // --- Music toggle (hidden when the track is missing) -----------------
-    const music = document.getElementById('bg-music');
-    const musicSource = music.querySelector('source');
-    const musicToggle = document.getElementById('music-toggle');
-    const iconOn = document.getElementById('music-icon-on');
-    const iconOff = document.getElementById('music-icon-off');
-    let playing = false;
-
-    const hideMusic = () => {
-        music.pause();
-        musicToggle.hidden = true;
-    };
-    musicSource.addEventListener('error', hideMusic);
-    music.addEventListener('error', hideMusic);
-    const checkMusicSource = () => {
-        if (music.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) hideMusic();
-    };
-    checkMusicSource();
-    window.addEventListener('load', checkMusicSource);
-
-    function setPlaying(next) {
-        playing = next;
-        iconOn.hidden = !next;
-        iconOff.hidden = next;
-        const label = next ? 'Pause background music' : 'Play background music';
-        musicToggle.setAttribute('aria-pressed', String(next));
-        musicToggle.setAttribute('aria-label', label);
-        musicToggle.title = label;
-    }
-
-    musicToggle.addEventListener('click', () => {
-        if (playing) {
-            music.pause();
-            setPlaying(false);
-        } else {
-            setPlaying(true);
-            const attempt = music.play();
-            if (attempt && attempt.catch) attempt.catch(() => { setPlaying(false); hideMusic(); });
-        }
-    });
-
     // --- Starfield ------------------------------------------------------
     const stars = createStarfield(document.getElementById('stars'), reducedMotion, mobile);
 

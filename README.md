@@ -16,7 +16,7 @@ CVProfile is the personal site of Rohan Burugapalli, AI & Backend Engineer. It i
 ## Files
 - `index.html`: page structure and CV content
 - `style.css`: theme, 3D folds, cursor, layout
-- `main.js`: fold mirroring and scroll, starfield, exhaust trail, email copy, music toggle
+- `main.js`: fold mirroring and scroll, starfield, exhaust trail, email copy
 - `assets/`: rocket cursors (SVG + 32×32 PNG fallbacks) and favicon
 - `BurugapalliRohan.pdf`: the full CV
 
@@ -25,7 +25,5 @@ CVProfile is the personal site of Rohan Burugapalli, AI & Backend Engineer. It i
 python3 -m http.server
 ```
 Then open http://localhost:8000.
-
-To enable the optional background-music button, add a `test.mp3` to the project root. Without it the button stays hidden.
 
 May the Force be with you.

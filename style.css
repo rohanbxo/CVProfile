@@ -582,47 +582,6 @@ sup {
 }
 
 /* --------------------------------------------------------------------------
-   Music toggle
-   -------------------------------------------------------------------------- */
-#music-toggle {
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-    background: transparent;
-    border: 2px solid var(--yellow);
-    border-radius: 50%;
-    width: 44px;
-    height: 44px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--yellow);
-    opacity: 0.7;
-    transition: opacity var(--dur-hover) var(--ease-out), transform var(--dur-press) var(--ease-out);
-    z-index: 1000;
-    padding: 8px;
-}
-
-#music-toggle[hidden] {
-    display: none;
-}
-
-#music-toggle svg {
-    width: 100%;
-    height: 100%;
-}
-
-#music-toggle:active {
-    transform: scale(0.95);
-}
-
-@media (hover: hover) and (pointer: fine) {
-    #music-toggle:hover {
-        opacity: 1;
-    }
-}
-
-/* --------------------------------------------------------------------------
    Toast
    -------------------------------------------------------------------------- */
 #toast {
@@ -727,13 +686,6 @@ sup {
         padding: 0 0.6rem;
     }
     .progress-rail { display: none; }
-    #music-toggle {
-        bottom: 1.5rem;
-        right: 1rem;
-        width: 40px;
-        height: 40px;
-        padding: 7px;
-    }
     #toast {
         bottom: 6rem;
         font-size: 1rem;
@@ -764,8 +716,7 @@ sup {
     /* No hover transitions on touch. */
     .repo-link,
     .cv-button,
-    .social-links a,
-    #music-toggle {
+    .social-links a {
         transition: none;
     }
 }
@@ -774,6 +725,24 @@ sup {
     .fold {
         height: 75vh;
         height: 75svh;
+    }
+    /* A shallower fold than the full 90deg: the strip still tilts toward you,
+       but its lines stay inside the screen instead of running off both sides. */
+    .foldBottom {
+        transform: rotateX(60deg);
+    }
+    /* The strip fades into space at the bottom edge. Painted over it (cheaper
+       than a mask on a scrolling layer); fixed, so it follows the address bar. */
+    .all::after {
+        content: "";
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 11vh;
+        height: 11svh;
+        background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.55) 45%, #000 92%);
+        pointer-events: none;
     }
 }
 
