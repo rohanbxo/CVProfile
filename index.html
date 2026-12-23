@@ -89,9 +89,20 @@
                                         <p class="meta">Jan 2026 – Jul 2026 · Remote</p>
                                     </div>
                                     <ul class="bullets">
-                                        <li>Developed the FastAPI and Redis backend for an LLM assistant that retrieves and updates records through natural language, using a planner–executor architecture that separates decision-making from data access.</li>
-                                        <li>Designed a 5-layer access control model covering role permissions, PII field blocking, record-level ownership checks, write confirmation and blocking of unauthorised data, enforced in code independently of the LLM.</li>
-                                        <li>Implemented 8 isolated test suites to detect permission leaks, fabricated answers and incorrect refusals; integrated Langfuse tracing and Redis rate limiting, and contributed to a LangGraph and LiveKit voice agent.</li>
+                                        <li>Developed the FastAPI and Redis backend for an LLM assistant that retrieves and updates records through natural language, using a planner–executor architecture that separates decision-making from data access, so one wrong decision cannot pass through unchecked.</li>
+                                        <li>Designed a 5-layer access control model covering role permissions, PII field blocking, record-level ownership checks, confirm-before-write and a hard block on unauthorised data, all enforced in code independently of the LLM.</li>
+                                        <li>Implemented 8 isolated test suites covering every operation across two user roles, catching permission leaks, fabricated answers and incorrect refusals before production.</li>
+                                        <li>Added logging, Langfuse tracing and Redis rate limiting, and contributed to a LangGraph and LiveKit voice agent.</li>
+                                    </ul>
+                                </article>
+
+                                <article class="entry">
+                                    <div class="entry-head">
+                                        <h3>Design Intern <span class="org">· Everest DG &amp; EIT Global</span></h3>
+                                        <p class="meta">Jun 2024 – Aug 2024 · Dubai, UAE</p>
+                                    </div>
+                                    <ul class="bullets">
+                                        <li>Built interactive web and product prototypes for team and client review.</li>
                                     </ul>
                                 </article>
 
@@ -101,7 +112,7 @@
                                         <p class="meta">Jun 2023 – Aug 2023 · Hyderabad, India</p>
                                     </div>
                                     <ul class="bullets">
-                                        <li>Collected and analysed BLDC motor speed data under varying loads (embedded C, sensors) to find optimal operating parameters.</li>
+                                        <li>Collected and analysed BLDC motor speed data under varying loads (embedded C, sensors) to find optimal operating parameters and reduce performance variance.</li>
                                     </ul>
                                 </article>
                             </section>
@@ -125,8 +136,24 @@
                                     </ul>
                                     <ul class="bullets">
                                         <li>LangGraph agent that reviews GitHub pull requests and returns findings pinned to file and line ranges; GitHub access is read-only at the transport layer, enforced before a socket opens.</li>
-                                        <li>GitHub OAuth, RBAC, per-user Redis rate limits and transactional audit rows; every security claim is backed by a test.</li>
+                                        <li>GitHub OAuth, permission-based RBAC, per-user sliding-window rate limits in Redis, and audit rows committed in the same transaction as each action; every security claim is backed by a test.</li>
                                         <li>Evaluated on 215 cases against a baseline: found 76% of real reverted bugs and localised all of them, stayed silent on 71% of clean PRs at $0.10 per review; contained 20/20 live prompt-injection attacks.</li>
+                                    </ul>
+                                </article>
+
+                                <article class="entry">
+                                    <div class="entry-head">
+                                        <h3>Beta <span class="org">· Reminder-First Habit Tracker</span></h3>
+                                        <a class="repo-link" href="https://github.com/rohanbxo/Healthmax" target="_blank" rel="noopener" aria-label="Beta habit tracker on GitHub">GitHub ↗</a>
+                                    </div>
+                                    <ul class="chips" aria-label="Tech stack">
+                                        <li>TypeScript</li><li>Express</li><li>Prisma</li><li>Postgres</li><li>Redis</li><li>BullMQ</li><li>AWS S3/SES</li>
+                                    </ul>
+                                    <ul class="bullets">
+                                        <li>Full-stack habit tracker that pushes a notification when each habit is due, even with the app closed; the React PWA and Express API share a TypeScript core so due times match in each user's timezone.</li>
+                                        <li>Reminder engine: each habit change triggers a BullMQ job that replans the user's reminders, and a worker claims due ones with Postgres <code>SKIP LOCKED</code> for at-most-once delivery, re-checking completions and snoozes before sending.</li>
+                                        <li>Short-lived access tokens with rotating refresh cookies, where reusing an old token signs out the whole session; Redis caching and per-user rate limits; CI tests against real Postgres and Redis.</li>
+                                        <li>Cloud exports to S3 via presigned URLs and password-reset email via SES (AWS SDK v3), developed and tested in CI against a local AWS emulator (Floci + Mailpit); Docker Compose dev stack.</li>
                                     </ul>
                                 </article>
 
@@ -139,7 +166,7 @@
                                         <li>Python</li><li>FastAPI</li><li>Celery</li><li>Postgres</li><li>Next.js</li>
                                     </ul>
                                     <ul class="bullets">
-                                        <li>Config-driven harness grading how LLMs call tools in multi-turn workflows with deterministic assertions; each scenario runs multiple times to measure consistency, with results tied to a config hash.</li>
+                                        <li>Config-driven harness grading how LLMs call tools in multi-turn workflows with deterministic assertions; each scenario runs k times to measure pass<sup>k</sup> consistency, with results tied to a config hash.</li>
                                         <li>Across 4 models and 100 attempts, caught a model obeying a prompt injection that a regex check scored clean, and showed no pair of models was separable at n=25.</li>
                                     </ul>
                                 </article>
