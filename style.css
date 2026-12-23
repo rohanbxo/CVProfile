@@ -432,20 +432,6 @@ section {
     line-height: 1.3;
 }
 
-code {
-    font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-    font-size: 0.8em;
-    border: 1px solid var(--yellow-line);
-    border-radius: 3px;
-    padding: 0 0.3em;
-    white-space: nowrap;
-}
-
-sup {
-    font-size: 0.65em;
-    line-height: 0;
-}
-
 /* Skills */
 .skills {
     display: grid;

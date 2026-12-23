@@ -2,7 +2,7 @@
 
 A long time ago in a galaxy far, far away... a CV learned to scroll like an opening crawl.
 
-CVProfile is the personal site of Rohan Burugapalli, AI & Backend Engineer. It is a plain static page: experience, projects, skills and education scroll through a 3D folded panel over a starfield, in Star Wars yellow.
+CVProfile is the personal site of Rohan Burugapalli, AI/ML Engineer. It is a plain static page: experience, projects, skills and education scroll through a 3D folded panel over a starfield, in Star Wars yellow.
 
 ## Features
 - 3D "folded scroll": the content runs through tilted top, centre and bottom panels
