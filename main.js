@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     // Phones get a home screen and full-screen windows. Same query as in style.css, part 10.
     const PHONE = window.matchMedia('(max-width: 768px), (max-height: 480px) and (pointer: coarse)');
-    const BAR = 34, DOCK = 88, MIN_W = 300, MIN_H = 200;
+    const BAR = 36, DOCK = 96, MIN_W = 300, MIN_H = 200;
 
     // --- Windows --------------------------------------------------------
     // Every .app section of the page is a window. `order` lists the open ones
@@ -12,13 +12,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const apps = new Map();
     let order = [];
     const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, Math.max(lo, hi)));
-    const use = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+    const picture = (icon) => `<img src="assets/icons/${icon}.webp" width="120" height="120" alt="" draggable="false">`;
     const glyph = (d) => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
 
     document.querySelectorAll('.app').forEach((el) => {
         const { title, icon, status } = el.dataset;
         el.tabIndex = -1;
-        el.insertAdjacentHTML('afterbegin', `<div class="titlebar">${use(icon)}
+        el.insertAdjacentHTML('afterbegin', `<div class="titlebar">${picture(icon)}
             <button type="button" class="grip" aria-label="${title}: arrow keys move this window, Shift and arrow keys resize it">${title}</button>
             <button type="button" class="ctl min-btn" aria-label="Minimise ${title}">${glyph('M2 9h8')}</button>
             <button type="button" class="ctl max-btn" aria-label="Maximise ${title}">${glyph('M2 2h8v8H2z')}</button>
@@ -215,9 +215,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Dock -----------------------------------------------------------
     const dock = $('dock');
     const addMirror = (btn) => {
-        const copy = btn.querySelector('svg').cloneNode(true);
+        const copy = btn.querySelector('img').cloneNode(true);
         copy.classList.add('mirror');
-        btn.querySelector('svg').after(copy);
+        btn.querySelector('img').after(copy);
     };
     dock.querySelectorAll('button').forEach(addMirror);
 
@@ -228,7 +228,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!btn && win.state !== 'closed') {
                 const li = document.createElement('li');
                 li.className = 'guest';
-                li.innerHTML = `<button type="button" data-open="${win.id}" aria-label="${win.title}">${use(win.icon)}<span class="tip" aria-hidden="true">${win.title}</span></button>`;
+                li.innerHTML = `<button type="button" data-open="${win.id}" aria-label="${win.title}">${picture(win.icon)}<span class="tip" aria-hidden="true">${win.title}</span></button>`;
                 dock.append(li);
                 btn = li.firstChild;
                 addMirror(btn);

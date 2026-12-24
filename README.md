@@ -6,16 +6,17 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step.
 
 ## How it works
 - The CV text is in `index.html`, once. Each `<section class="app">` is a window on the desktop and a chapter of the plain Quick CV page (`#quick`). Without JavaScript the page shows as that plain page.
+- `data-material` (`felt`, `leather`, `steel` or `glass`) is what the window's paper lies on.
 - `data-title`, `data-icon`, `data-w` and `data-h` on a section set its window's title, icon and first size.
 - Any button or link with `data-open="<section id>"` opens that window. `…/CVProfile/#experience` opens straight to one.
 - Phones get a home screen and full-screen windows.
 
 ## Files
-- `index.html`: the CV, the icons (SVG symbols) and the desktop's bars
+- `index.html`: the CV and the desktop's bars
 - `style.css`: the look; numbered parts are listed at the top
 - `main.js`: windows, dock, icons, menu, Escape
-- `assets/`: wallpaper, font (Open Sans, SIL Open Font License) and favicon
-- `design/wallpaper.html`: the source of the wallpaper
+- `assets/`: icons, textures, wallpaper, font (Open Sans, SIL Open Font License) and favicon
+- `design/`: the sources of the pictures: `icons.py` (3D models, rendered with Blender), `textures.html` and `wallpaper.html`. The site doesn't load these.
 - `BurugapalliRohan.pdf`: the full CV
 
 ## Must not break

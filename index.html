@@ -17,118 +17,6 @@
 </head>
 <body>
     <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
-        <defs>
-            <linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fe3ff"/><stop offset=".48" stop-color="#2f9fe8"/><stop offset=".52" stop-color="#1580d2"/><stop offset="1" stop-color="#4fd0f7"/></linearGradient>
-            <linearGradient id="g-aqua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9f8ff"/><stop offset=".48" stop-color="#4fcbe4"/><stop offset=".52" stop-color="#22abcb"/><stop offset="1" stop-color="#8bf0f5"/></linearGradient>
-            <linearGradient id="g-green" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcfa9c"/><stop offset=".48" stop-color="#7ccb34"/><stop offset=".52" stop-color="#54ac1c"/><stop offset="1" stop-color="#b9ee5c"/></linearGradient>
-            <linearGradient id="g-orange" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe0a3"/><stop offset=".48" stop-color="#ffab35"/><stop offset=".52" stop-color="#f68a10"/><stop offset="1" stop-color="#ffd267"/></linearGradient>
-            <linearGradient id="g-white" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#cfe6f4"/></linearGradient>
-            <linearGradient id="g-navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fb4ec"/><stop offset=".5" stop-color="#1d62ab"/><stop offset="1" stop-color="#0d3f7c"/></linearGradient>
-            <linearGradient id="g-glass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#bfeaf8" stop-opacity=".55"/><stop offset=".7" stop-color="#7fcbe6" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".75"/></linearGradient>
-            <linearGradient id="g-shine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
-            <radialGradient id="g-sun" cx=".5" cy=".6" r=".6"><stop offset="0" stop-color="#fffbe0"/><stop offset=".5" stop-color="#ffd45c"/><stop offset="1" stop-color="#ff9d1f"/></radialGradient>
-        </defs>
-
-        <!-- The Daybreak symbol: a sun rising over a curve of water. -->
-        <symbol id="i-daybreak" viewBox="0 0 64 64">
-            <g stroke="#fff" stroke-width="3.4" stroke-linecap="round"><path d="M32 8v6M15.5 14.5l3.800 4.800M48.5 14.5l-3.800 4.800M6.5 29l5.800 1.600M57.5 29l-5.800 1.600"/></g>
-            <path d="M17 37a15 15 0 0 1 30 0q-15 5-30 0z" fill="url(#g-sun)" stroke="#fff" stroke-width="2"/>
-            <path d="M6 41q13-8 26 0t26 0q-3 7-8 11-9-5-18 0-9 5-18 0-5-4-8-11z" fill="#fff"/>
-        </symbol>
-
-        <symbol id="i-about" viewBox="0 0 64 64">
-            <rect x="26" y="4" width="12" height="12" rx="4" fill="url(#g-orange)" stroke="#b9650a"/>
-            <rect x="8" y="11" width="48" height="48" rx="8" fill="url(#g-white)" stroke="#5c93b8" stroke-width="1.5"/>
-            <rect x="13" y="17" width="38" height="28" rx="5" fill="url(#g-blue)" stroke="#1c6fae"/>
-            <circle cx="32" cy="27" r="6.5" fill="#fff"/><path d="M19 45q1-11 13-11t13 11z" fill="#fff"/>
-            <path d="M14 22q0-4 4-4h28q4 0 4 4v6q-18 6-36 2z" fill="url(#g-shine)" opacity=".7"/>
-            <path d="M18 50h28M23 54.5h18" stroke="#7fa9c4" stroke-width="2.5" stroke-linecap="round"/>
-        </symbol>
-
-        <symbol id="i-experience" viewBox="0 0 64 64">
-            <path d="M22 18v-5q0-5 5-5h10q5 0 5 5v5" fill="none" stroke="#0f5d96" stroke-width="5"/>
-            <path d="M22 18v-5q0-5 5-5h10q5 0 5 5v5" fill="none" stroke="#a7e2fb" stroke-width="2"/>
-            <rect x="5" y="16" width="54" height="40" rx="8" fill="url(#g-blue)" stroke="#0f5d96" stroke-width="1.5"/>
-            <path d="M5.5 33q26 9 53 0" fill="none" stroke="#0f5d96" stroke-width="2"/><path d="M5.5 35q26 9 53 0" fill="none" stroke="#fff" stroke-opacity=".6"/>
-            <path d="M8 24q0-6 6-6h36q6 0 6 6v5q-24 7-48 0z" fill="url(#g-shine)"/>
-            <rect x="26" y="32" width="12" height="10" rx="3" fill="url(#g-orange)" stroke="#a85a07"/>
-        </symbol>
-
-        <symbol id="i-projects" viewBox="0 0 64 64">
-            <path d="M6 16q0-5 5-5h13q3 0 4 3l1 3h24q5 0 5 5v28H6z" fill="#2a8fd0" stroke="#125f95" stroke-width="1.5"/>
-            <rect x="12" y="15" width="38" height="30" rx="2" fill="#fff" stroke="#9cc3da" transform="rotate(-3 31 30)"/>
-            <path d="M17 23h20M17 28h26" stroke="#a9cde2" stroke-width="2"/>
-            <path d="M4 29q-.5-4 4-4h48q4.5 0 4 4l-3 23q-.6 4-5 4H12q-4.400 0-5-4z" fill="url(#g-blue)" stroke="#125f95" stroke-width="1.5"/>
-            <path d="M7 29q0-2 2-2h46q2 0 2 2l-1 8q-24 6-48 0z" fill="url(#g-shine)" opacity=".85"/>
-        </symbol>
-
-        <symbol id="i-skills" viewBox="0 0 64 64">
-            <g fill="url(#g-green)" stroke="#36790e" stroke-width="1.5" stroke-linejoin="round"><path d="M27.5 5h9l1.600 7 5 2.100 6.100-3.800 6.400 6.400-3.800 6.100 2.100 5 7 1.600v9l-7 1.600-2.100 5 3.800 6.100-6.400 6.400-6.100-3.800-5 2.100-1.600 7h-9l-1.600-7-5-2.100-6.100 3.800-6.400-6.400 3.800-6.100-2.100-5-7-1.600v-9l7-1.600 2.100-5-3.800-6.100 6.400-6.400 6.100 3.800 5-2.100z"/></g>
-            <path d="M12 29q2-15 20-16 18 1 20 16-20 7-40 0z" fill="url(#g-shine)" opacity=".8"/>
-            <circle cx="32" cy="33" r="11" fill="url(#g-white)" stroke="#36790e" stroke-width="1.5"/><circle cx="32" cy="33" r="6" fill="url(#g-aqua)" stroke="#2b86a0"/>
-        </symbol>
-
-        <symbol id="i-education" viewBox="0 0 64 64">
-            <path d="M16 30v14q0 8 16 8t16-8V30z" fill="url(#g-navy)" stroke="#0a3363" stroke-width="1.5"/>
-            <path d="M32 9 3 24l29 15 29-15z" fill="url(#g-blue)" stroke="#0d4a83" stroke-width="1.5" stroke-linejoin="round"/>
-            <path d="M32 11 8 23.5q24 5 48 0z" fill="url(#g-shine)"/>
-            <path d="M32 24q18 1 22 6v14" fill="none" stroke="#f68a10" stroke-width="2.5"/><path d="M50 43h8l1.5 13h-11z" fill="url(#g-orange)" stroke="#a85a07"/>
-        </symbol>
-
-        <symbol id="i-cv" viewBox="0 0 64 64">
-            <path d="M11 9q0-5 5-5h23l14 14v37q0 5-5 5H16q-5 0-5-5z" fill="url(#g-white)" stroke="#5c93b8" stroke-width="1.5"/>
-            <path d="M39 4v9q0 5 5 5h9z" fill="#a9d4ec" stroke="#5c93b8"/>
-            <path d="M18 14h14M18 20h17M18 26h28" stroke="#8fb7d0" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="5" y="33" width="54" height="18" rx="6" fill="url(#g-orange)" stroke="#a85a07" stroke-width="1.200"/>
-            <text x="32" y="47" text-anchor="middle" font-family="Open Sans, sans-serif" font-weight="800" font-size="14" fill="#fff" stroke="#a85a07" stroke-width="2.5" paint-order="stroke">CV</text>
-            <path d="M7 38q0-3.5 4-3.5h42q4 0 4 3.5v3q-25 4-50 0z" fill="url(#g-shine)" opacity=".7"/>
-        </symbol>
-
-        <symbol id="i-contact" viewBox="0 0 64 64">
-            <rect x="4" y="13" width="56" height="40" rx="7" fill="url(#g-white)" stroke="#4d8ab2" stroke-width="1.5"/>
-            <path d="m7 50 18-17M57 50 39 33" stroke="#8db9d3" stroke-width="2"/>
-            <path d="M5 19q1-6 7-6h40q6 0 7 6L36 37q-4 3-8 0z" fill="url(#g-aqua)" stroke="#2b86a0" stroke-width="1.5"/>
-            <path d="M9 18q1-3 5-3h36q4 0 5 3l-7 6q-16 4-32 0z" fill="url(#g-shine)"/>
-            <circle cx="50" cy="47" r="10" fill="url(#g-green)" stroke="#36790e"/><path d="m45.5 47 3.5 3.5 6-7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-
-        <symbol id="i-bin" viewBox="0 0 64 64">
-            <path d="m20 20 9-12 8 8 9-5 1 14z" fill="url(#g-white)" stroke="#8db3c9"/>
-            <path d="M11 17h42l-5 38q-.6 5-6 5H22q-5.400 0-6-5z" fill="url(#g-glass)" stroke="#3f87a8" stroke-width="1.5"/>
-            <ellipse cx="32" cy="17" rx="22" ry="5" fill="#e8fbff" fill-opacity=".55" stroke="#3f87a8" stroke-width="2"/>
-            <path d="M17 25q2 1 4 1l3 29q-3 0-4-3z" fill="#fff" opacity=".8"/>
-            <path d="M32 29q11 6 9 17-3 6-9 6-7 0-9-6-1-8 9-17z" fill="url(#g-green)" stroke="#36790e"/><path d="M32 33v18" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-        </symbol>
-
-        <symbol id="i-quick" viewBox="0 0 64 64">
-            <path d="M9 9q0-5 5-5h30q5 0 5 5v46q0 5-5 5H14q-5 0-5-5z" fill="url(#g-white)" stroke="#5c93b8" stroke-width="1.5"/>
-            <rect x="15" y="11" width="28" height="9" rx="3" fill="url(#g-blue)"/><path d="M16 27h26M16 33h22M16 39h16M16 45h12" stroke="#8fb7d0" stroke-width="2.5" stroke-linecap="round"/>
-            <circle cx="45" cy="45" r="15" fill="url(#g-green)" stroke="#36790e" stroke-width="1.5"/>
-            <path d="M47 34 37.5 47H44l-1.5 9L52 43h-6.5z" fill="#fff" stroke="#36790e" stroke-width=".8" stroke-linejoin="round"/>
-            <path d="M33 43q1-10 12-11 11 1 12 11-12 4-24 0z" fill="url(#g-shine)" opacity=".5"/>
-        </symbol>
-
-        <symbol id="i-review" viewBox="0 0 64 64">
-            <rect x="5" y="6" width="44" height="50" rx="7" fill="url(#g-white)" stroke="#5c93b8" stroke-width="1.5"/>
-            <path d="M17 18v26M17 36q0-9 10-9h6" fill="none" stroke="#2f9fe8" stroke-width="3.5"/><g fill="url(#g-green)" stroke="#36790e"><circle cx="17" cy="16" r="5"/><circle cx="17" cy="46" r="5"/></g>
-            <path d="m48 48 10 10" stroke="#a85a07" stroke-width="9" stroke-linecap="round"/><path d="m48 48 10 10" stroke="#ffb748" stroke-width="5.5" stroke-linecap="round"/>
-            <circle cx="39" cy="35" r="14" fill="#bdeeff" fill-opacity=".75" stroke="#1c6fae" stroke-width="3.5"/><path d="M28.5 33q1-8 10.5-8.5 9 .5 10.5 8.5-10.5 4-21 0z" fill="url(#g-shine)"/>
-        </symbol>
-
-        <symbol id="i-beta" viewBox="0 0 64 64">
-            <path d="M32 5q4 0 4 4 14 3 14 19 0 12 6 17 1 4-4 4H12q-5 0-4-4 6-5 6-17 0-16 14-19 0-4 4-4z" fill="url(#g-orange)" stroke="#a85a07" stroke-width="1.5"/>
-            <path d="M25 51h14q-1 8-7 8t-7-8z" fill="url(#g-orange)" stroke="#a85a07" stroke-width="1.5"/>
-            <path d="M17 28q0-15 15-16 15 1 15 16-15 5-30 0z" fill="url(#g-shine)" opacity=".85"/>
-            <circle cx="49" cy="47" r="12" fill="url(#g-green)" stroke="#36790e" stroke-width="1.5"/><path d="m43.5 47 4 4 7.5-8.5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </symbol>
-
-        <symbol id="i-eval" viewBox="0 0 64 64">
-            <circle cx="32" cy="33" r="27" fill="url(#g-white)" stroke="#5c93b8" stroke-width="1.5"/><circle cx="32" cy="33" r="21.5" fill="url(#g-aqua)" stroke="#2b86a0"/>
-            <path d="M17 42a17 17 0 1 1 30 0" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 4"/>
-            <path d="M30 36 44 21 35 39z" fill="#f68a10" stroke="#fff" stroke-linejoin="round"/><circle cx="32" cy="37" r="4.5" fill="url(#g-white)" stroke="#2b86a0"/>
-            <path d="M12.5 30q2-17 19.5-18 17.5 1 19.5 18-19.5 6-39 0z" fill="url(#g-shine)" opacity=".65"/>
-        </symbol>
-
         <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" fill="currentColor"/></symbol>
         <symbol id="i-github" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" fill="currentColor"/></symbol>
     </svg>
@@ -136,7 +24,7 @@
     <div class="wallpaper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
     <header class="menubar chrome">
-        <button type="button" class="orb" id="orb" aria-label="Main menu" aria-expanded="false" aria-controls="menu"><svg aria-hidden="true"><use href="#i-daybreak"/></svg></button>
+        <button type="button" class="orb" id="orb" aria-label="Main menu" aria-expanded="false" aria-controls="menu"><img src="assets/icons/daybreak.webp" width="120" height="120" alt="" draggable="false"></button>
         <strong>Daybreak</strong>
         <span id="front" aria-hidden="true"></span>
         <span class="grow"></span>
@@ -147,14 +35,14 @@
 
     <nav class="menu chrome" id="menu" aria-label="Main menu" hidden>
         <ul class="menu-main">
-                <li><button type="button" data-open="about"><svg aria-hidden="true"><use href="#i-about"/></svg>About Me</button></li>
-                <li><button type="button" data-open="experience"><svg aria-hidden="true"><use href="#i-experience"/></svg>Experience</button></li>
-                <li><button type="button" data-open="projects"><svg aria-hidden="true"><use href="#i-projects"/></svg>Projects</button></li>
-                <li><button type="button" data-open="skills"><svg aria-hidden="true"><use href="#i-skills"/></svg>Skills</button></li>
-                <li><button type="button" data-open="education"><svg aria-hidden="true"><use href="#i-education"/></svg>Education</button></li>
-                <li><button type="button" data-open="cv"><svg aria-hidden="true"><use href="#i-cv"/></svg>My CV</button></li>
-                <li><button type="button" data-open="contact"><svg aria-hidden="true"><use href="#i-contact"/></svg>Contact</button></li>
-                <li><button type="button" data-open="bin"><svg aria-hidden="true"><use href="#i-bin"/></svg>Recycle Bin</button></li>
+                <li><button type="button" data-open="about"><img src="assets/icons/about.webp" width="120" height="120" alt="" draggable="false">About Me</button></li>
+                <li><button type="button" data-open="experience"><img src="assets/icons/experience.webp" width="120" height="120" alt="" draggable="false">Experience</button></li>
+                <li><button type="button" data-open="projects"><img src="assets/icons/projects.webp" width="120" height="120" alt="" draggable="false">Projects</button></li>
+                <li><button type="button" data-open="skills"><img src="assets/icons/skills.webp" width="120" height="120" alt="" draggable="false">Skills</button></li>
+                <li><button type="button" data-open="education"><img src="assets/icons/education.webp" width="120" height="120" alt="" draggable="false">Education</button></li>
+                <li><button type="button" data-open="cv"><img src="assets/icons/cv.webp" width="120" height="120" alt="" draggable="false">My CV</button></li>
+                <li><button type="button" data-open="contact"><img src="assets/icons/contact.webp" width="120" height="120" alt="" draggable="false">Contact</button></li>
+                <li><button type="button" data-open="bin"><img src="assets/icons/bin.webp" width="120" height="120" alt="" draggable="false">Recycle Bin</button></li>
         </ul>
         <div class="menu-side">
             <p>Rohan Burugapalli<small>AI/ML Engineer</small></p>
@@ -171,15 +59,15 @@
     <nav class="desktop chrome" aria-label="Desktop">
         <p class="phone-hello"><strong>Rohan Burugapalli</strong>AI/ML Engineer</p>
         <ul id="icons">
-            <li><button type="button" class="icon" data-open="about"><svg aria-hidden="true"><use href="#i-about"/></svg><span>About Me</span></button></li>
-            <li><button type="button" class="icon" data-open="experience"><svg aria-hidden="true"><use href="#i-experience"/></svg><span>Experience</span></button></li>
-            <li><button type="button" class="icon" data-open="projects"><svg aria-hidden="true"><use href="#i-projects"/></svg><span>Projects</span></button></li>
-            <li><button type="button" class="icon" data-open="skills"><svg aria-hidden="true"><use href="#i-skills"/></svg><span>Skills</span></button></li>
-            <li><button type="button" class="icon" data-open="education"><svg aria-hidden="true"><use href="#i-education"/></svg><span>Education</span></button></li>
-            <li><button type="button" class="icon" data-open="cv"><svg aria-hidden="true"><use href="#i-cv"/></svg><span>My CV</span></button></li>
-            <li><button type="button" class="icon" data-open="contact"><svg aria-hidden="true"><use href="#i-contact"/></svg><span>Contact</span></button></li>
-            <li><button type="button" class="icon" data-open="quick"><svg aria-hidden="true"><use href="#i-quick"/></svg><span>Quick CV</span></button></li>
-            <li><button type="button" class="icon" data-open="bin"><svg aria-hidden="true"><use href="#i-bin"/></svg><span>Recycle Bin</span></button></li>
+            <li><button type="button" class="icon" data-open="about"><img src="assets/icons/about.webp" width="120" height="120" alt="" draggable="false"><span>About Me</span></button></li>
+            <li><button type="button" class="icon" data-open="experience"><img src="assets/icons/experience.webp" width="120" height="120" alt="" draggable="false"><span>Experience</span></button></li>
+            <li><button type="button" class="icon" data-open="projects"><img src="assets/icons/projects.webp" width="120" height="120" alt="" draggable="false"><span>Projects</span></button></li>
+            <li><button type="button" class="icon" data-open="skills"><img src="assets/icons/skills.webp" width="120" height="120" alt="" draggable="false"><span>Skills</span></button></li>
+            <li><button type="button" class="icon" data-open="education"><img src="assets/icons/education.webp" width="120" height="120" alt="" draggable="false"><span>Education</span></button></li>
+            <li><button type="button" class="icon" data-open="cv"><img src="assets/icons/cv.webp" width="120" height="120" alt="" draggable="false"><span>My CV</span></button></li>
+            <li><button type="button" class="icon" data-open="contact"><img src="assets/icons/contact.webp" width="120" height="120" alt="" draggable="false"><span>Contact</span></button></li>
+            <li><button type="button" class="icon" data-open="quick"><img src="assets/icons/quick.webp" width="120" height="120" alt="" draggable="false"><span>Quick CV</span></button></li>
+            <li><button type="button" class="icon" data-open="bin"><img src="assets/icons/bin.webp" width="120" height="120" alt="" draggable="false"><span>Recycle Bin</span></button></li>
         </ul>
     </nav>
 
@@ -190,215 +78,242 @@
 
     <!-- The CV itself. Each section is a window on the desktop and a chapter of the Quick CV page. -->
     <main id="windows">
-        <section class="app" id="about" data-title="About Me" data-icon="i-about" data-w="600" data-h="350">
+        <section class="app" id="about" data-material="felt" data-title="About Me" data-icon="about" data-w="640" data-h="388">
             <div class="app-body">
-                <header class="hello">
-                    <svg class="hello-icon" aria-hidden="true"><use href="#i-about"/></svg>
-                    <div>
-                        <h1>Rohan Burugapalli</h1>
-                        <p class="role">AI/ML Engineer</p>
-                    </div>
-                </header>
-                <p class="tagline">I build LLM systems that are safe to point at real data: backends where permissions are enforced in code, agents that are tested before they are trusted, and evaluations that say whether a model actually works.</p>
-                <p class="actions">
-                    <a class="gel" href="#experience" data-open="experience">Experience</a>
-                    <a class="gel" href="#projects" data-open="projects">Projects</a>
-                    <a class="gel warm" href="BurugapalliRohan.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
-                </p>
+                <div class="sheet">
+                    <header class="hello">
+                        <img class="hello-icon" src="assets/icons/about.webp" width="120" height="120" alt="" draggable="false">
+                        <div>
+                            <h1>Rohan Burugapalli</h1>
+                            <p class="role">AI/ML Engineer</p>
+                        </div>
+                    </header>
+                    <p class="tagline">I build LLM systems that are safe to point at real data: backends where permissions are enforced in code, agents that are tested before they are trusted, and evaluations that say whether a model actually works.</p>
+                    <p class="actions">
+                        <a class="gel" href="#experience" data-open="experience">Experience</a>
+                        <a class="gel" href="#projects" data-open="projects">Projects</a>
+                        <a class="gel warm" href="BurugapalliRohan.pdf" target="_blank" rel="noopener">Open my CV (PDF)</a>
+                    </p>
+                </div>
             </div>
         </section>
-        <section class="app" id="experience" data-title="Experience" data-icon="i-experience" data-w="720" data-h="560">
+        <section class="app" id="experience" data-material="leather" data-title="Experience" data-icon="experience" data-w="720" data-h="560">
             <div class="app-body">
-                <h2>Experience</h2>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>AI Engineer <span class="org">· Vector Technics</span></h3>
-                        <p class="meta">Oct 2026 – Present · Hyderabad, India</p>
-                    </div>
-                    <ul class="bullets">
-                        <li>Automated Drawing Extraction System: designed and developed an offline AI system in Python, currently in trial, that automates and accelerates the extraction of motor parameters from vendor CAD drawings.</li>
-                        <li>Worked with engineers to gather requirements, run the trial and turn their feedback into new features.</li>
-                        <li>Engineered a hybrid extraction pipeline combining rule-based text and vector-geometry parsing (PyMuPDF) with a locally hosted vision-language model served through llama.cpp (GGUF).</li>
-                        <li>Developed a web-based review application with a REST API and Pydantic data models, incorporating engineer approval, export verification against source drawings, and a hash-chained audit log.</li>
-                        <li>Deployed the system on an air-gapped Ubuntu workstation (2x RTX 3090, CUDA) using systemd, ufw, and checksummed release bundles with automated Bash installation and rollback.</li>
-                        <li>Established an LLM evaluation framework with answer-key and held-out test sets, benchmarked quantized Qwen 4 models, and implemented automated quality gates using pytest, Playwright, mypy and Ruff.</li>
-                        <li>Achieved 0 unflagged errors on a multi-drawing test set, at a median of about 16 seconds per drawing.</li>
-                        <li>Extending the system with offline OCR for scanned and photographed drawings, a verification agent that cross-checks new drawings against previously approved motors, and parametric 3D STEP model generation.</li>
-                    </ul>
-                </article>
+                <div class="sheet">
+                    <h2>Experience</h2>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>AI Engineer <span class="org">· Vector Technics</span></h3>
+                            <p class="meta">Oct 2026 – Present · Hyderabad, India</p>
+                        </div>
+                        <ul class="bullets">
+                            <li>Automated Drawing Extraction System: designed and developed an offline AI system in Python, currently in trial, that automates and accelerates the extraction of motor parameters from vendor CAD drawings.</li>
+                            <li>Worked with engineers to gather requirements, run the trial and turn their feedback into new features.</li>
+                            <li>Engineered a hybrid extraction pipeline combining rule-based text and vector-geometry parsing (PyMuPDF) with a locally hosted vision-language model served through llama.cpp (GGUF).</li>
+                            <li>Developed a web-based review application with a REST API and Pydantic data models, incorporating engineer approval, export verification against source drawings, and a hash-chained audit log.</li>
+                            <li>Deployed the system on an air-gapped Ubuntu workstation (2x RTX 3090, CUDA) using systemd, ufw, and checksummed release bundles with automated Bash installation and rollback.</li>
+                            <li>Established an LLM evaluation framework with answer-key and held-out test sets, benchmarked quantized Qwen 4 models, and implemented automated quality gates using pytest, Playwright, mypy and Ruff.</li>
+                            <li>Achieved 0 unflagged errors on a multi-drawing test set, at a median of about 16 seconds per drawing.</li>
+                            <li>Extending the system with offline OCR for scanned and photographed drawings, a verification agent that cross-checks new drawings against previously approved motors, and parametric 3D STEP model generation.</li>
+                        </ul>
+                    </article>
 
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>AI/ML Engineer Intern <span class="org">· Tolour</span></h3>
-                        <p class="meta">Jan 2026 – Jul 2026 · Remote</p>
-                    </div>
-                    <ul class="bullets">
-                        <li>Developed the FastAPI and Redis backend for an LLM assistant that retrieves and updates records through natural language, using a planner–executor architecture that separates decision-making from data access, so one wrong decision cannot pass through unchecked.</li>
-                        <li>Designed a 5-layer access control model covering role permissions, PII field blocking, record-level ownership checks, confirm-before-write and a hard block on unauthorised data, all enforced in code independently of the LLM.</li>
-                        <li>Implemented 8 isolated test suites covering every operation across two user roles, catching permission leaks, fabricated answers and incorrect refusals before production.</li>
-                        <li>Added logging, Langfuse tracing and Redis rate limiting, and contributed to a LangGraph and LiveKit voice agent.</li>
-                    </ul>
-                </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>AI/ML Engineer Intern <span class="org">· Tolour</span></h3>
+                            <p class="meta">Jan 2026 – Jul 2026 · Remote</p>
+                        </div>
+                        <ul class="bullets">
+                            <li>Developed the FastAPI and Redis backend for an LLM assistant that retrieves and updates records through natural language, using a planner–executor architecture that separates decision-making from data access, so one wrong decision cannot pass through unchecked.</li>
+                            <li>Designed a 5-layer access control model covering role permissions, PII field blocking, record-level ownership checks, confirm-before-write and a hard block on unauthorised data, all enforced in code independently of the LLM.</li>
+                            <li>Implemented 8 isolated test suites covering every operation across two user roles, catching permission leaks, fabricated answers and incorrect refusals before production.</li>
+                            <li>Added logging, Langfuse tracing and Redis rate limiting, and contributed to a LangGraph and LiveKit voice agent.</li>
+                        </ul>
+                    </article>
 
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Design Intern <span class="org">· Everest DG &amp; EIT Global</span></h3>
-                        <p class="meta">Jun 2024 – Aug 2024 · Dubai, UAE</p>
-                    </div>
-                    <ul class="bullets">
-                        <li>Built interactive web and product prototypes for team and client review.</li>
-                    </ul>
-                </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Design Intern <span class="org">· Everest DG &amp; EIT Global</span></h3>
+                            <p class="meta">Jun 2024 – Aug 2024 · Dubai, UAE</p>
+                        </div>
+                        <ul class="bullets">
+                            <li>Built interactive web and product prototypes for team and client review.</li>
+                        </ul>
+                    </article>
 
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Embedded Systems Intern <span class="org">· Vector Technics</span></h3>
-                        <p class="meta">Jun 2023 – Aug 2023 · Hyderabad, India</p>
-                    </div>
-                    <ul class="bullets">
-                        <li>Collected and analysed BLDC motor speed data under varying loads (embedded C, sensors) to find optimal operating parameters and reduce performance variance.</li>
-                    </ul>
-                </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Embedded Systems Intern <span class="org">· Vector Technics</span></h3>
+                            <p class="meta">Jun 2023 – Aug 2023 · Hyderabad, India</p>
+                        </div>
+                        <ul class="bullets">
+                            <li>Collected and analysed BLDC motor speed data under varying loads (embedded C, sensors) to find optimal operating parameters and reduce performance variance.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="app" id="projects" data-title="Projects" data-icon="i-projects" data-w="560" data-h="340" data-status="3 items">
+        <section class="app" id="projects" data-material="glass" data-title="Projects" data-icon="projects" data-w="600" data-h="350" data-status="3 items">
             <div class="app-body">
-                <h2>Projects</h2>
-                <ul class="folder">
-                    <li><a href="#pr-review-agent" data-open="pr-review-agent"><svg aria-hidden="true"><use href="#i-review"/></svg>PR Review Agent</a></li>
-                    <li><a href="#beta" data-open="beta"><svg aria-hidden="true"><use href="#i-beta"/></svg>Beta</a></li>
-                    <li><a href="#evalharness" data-open="evalharness"><svg aria-hidden="true"><use href="#i-eval"/></svg>EvalHarness</a></li>
-                </ul>
+                <div class="sheet">
+                    <h2>Projects</h2>
+                    <ul class="folder">
+                        <li><a href="#pr-review-agent" data-open="pr-review-agent"><img src="assets/icons/review.webp" width="120" height="120" alt="" draggable="false">PR Review Agent</a></li>
+                        <li><a href="#beta" data-open="beta"><img src="assets/icons/beta.webp" width="120" height="120" alt="" draggable="false">Beta</a></li>
+                        <li><a href="#evalharness" data-open="evalharness"><img src="assets/icons/eval.webp" width="120" height="120" alt="" draggable="false">EvalHarness</a></li>
+                    </ul>
+                </div>
             </div>
         </section>
-        <section class="app" id="pr-review-agent" data-title="PR Review Agent" data-icon="i-review" data-w="620" data-h="560" data-parent="projects">
+        <section class="app" id="pr-review-agent" data-material="steel" data-title="PR Review Agent" data-icon="review" data-w="660" data-h="600" data-parent="projects">
             <div class="app-body">
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>PR Review Agent</h3>
-                        <a class="gel small repo-link" href="https://github.com/rohanbxo/pr-review-agent" target="_blank" rel="noopener" aria-label="PR Review Agent on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-                    </div>
-                    <ul class="chips" aria-label="Tech stack">
-                        <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Postgres</li><li>Redis</li><li>Next.js</li>
-                    </ul>
-                    <ul class="stats">
-                        <li><span class="stat-num">76%</span><span class="stat-label">real reverted bugs found</span></li>
-                        <li><span class="stat-num">71%</span><span class="stat-label">clean PRs left silent</span></li>
-                        <li><span class="stat-num">20/20</span><span class="stat-label">prompt injections contained</span></li>
-                        <li><span class="stat-num">$0.10</span><span class="stat-label">per review</span></li>
-                    </ul>
-                    <ul class="bullets">
-                        <li>LangGraph agent that reviews GitHub pull requests and returns findings pinned to file and line ranges; GitHub access is read-only at the transport layer, enforced before a socket opens.</li>
-                        <li>GitHub OAuth, permission-based RBAC, per-user sliding-window rate limits in Redis, and audit rows committed in the same transaction as each action; every security claim is backed by a test.</li>
-                        <li>Evaluated on 215 cases against a baseline: found 76% of real reverted bugs and localised all of them, stayed silent on 71% of clean PRs at $0.10 per review; contained 20/20 live prompt-injection attacks.</li>
-                    </ul>
-                </article>
+                <div class="sheet">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>PR Review Agent</h3>
+                            <a class="gel small repo-link" href="https://github.com/rohanbxo/pr-review-agent" target="_blank" rel="noopener" aria-label="PR Review Agent on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                        </div>
+                        <ul class="chips" aria-label="Tech stack">
+                            <li>Python</li><li>FastAPI</li><li>LangGraph</li><li>Postgres</li><li>Redis</li><li>Next.js</li>
+                        </ul>
+                        <ul class="stats">
+                            <li><span class="stat-num">76%</span><span class="stat-label">real reverted bugs found</span></li>
+                            <li><span class="stat-num">71%</span><span class="stat-label">clean PRs left silent</span></li>
+                            <li><span class="stat-num">20/20</span><span class="stat-label">prompt injections contained</span></li>
+                            <li><span class="stat-num">$0.10</span><span class="stat-label">per review</span></li>
+                        </ul>
+                        <ul class="bullets">
+                            <li>LangGraph agent that reviews GitHub pull requests and returns findings pinned to file and line ranges; GitHub access is read-only at the transport layer, enforced before a socket opens.</li>
+                            <li>GitHub OAuth, permission-based RBAC, per-user sliding-window rate limits in Redis, and audit rows committed in the same transaction as each action; every security claim is backed by a test.</li>
+                            <li>Evaluated on 215 cases against a baseline: found 76% of real reverted bugs and localised all of them, stayed silent on 71% of clean PRs at $0.10 per review; contained 20/20 live prompt-injection attacks.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="app" id="beta" data-title="Beta" data-icon="i-beta" data-w="620" data-h="560" data-parent="projects">
+        <section class="app" id="beta" data-material="felt" data-title="Beta" data-icon="beta" data-w="660" data-h="600" data-parent="projects">
             <div class="app-body">
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>Beta <span class="org">· Reminder-First Habit Tracker</span></h3>
-                        <a class="gel small repo-link" href="https://github.com/rohanbxo/Healthmax" target="_blank" rel="noopener" aria-label="Beta habit tracker on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-                    </div>
-                    <ul class="chips" aria-label="Tech stack">
-                        <li>TypeScript</li><li>Express</li><li>Prisma</li><li>Postgres</li><li>Redis</li><li>BullMQ</li><li>AWS S3/SES</li>
-                    </ul>
-                    <ul class="bullets">
-                        <li>Full-stack habit tracker that pushes a notification when each habit is due, even with the app closed; the React PWA and Express API share a TypeScript core so due times match in each user's timezone.</li>
-                        <li>Reminder engine: each habit change triggers a BullMQ job that replans the user's reminders, and a worker claims due ones with Postgres <code>SKIP LOCKED</code> for at-most-once delivery, re-checking completions and snoozes before sending.</li>
-                        <li>Short-lived access tokens with rotating refresh cookies, where reusing an old token signs out the whole session; Redis caching and per-user rate limits; CI tests against real Postgres and Redis.</li>
-                        <li>Cloud exports to S3 via presigned URLs and password-reset email via SES (AWS SDK v3), developed and tested in CI against a local AWS emulator (Floci + Mailpit); Docker Compose dev stack.</li>
-                    </ul>
-                </article>
+                <div class="sheet">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Beta <span class="org">· Reminder-First Habit Tracker</span></h3>
+                            <a class="gel small repo-link" href="https://github.com/rohanbxo/Healthmax" target="_blank" rel="noopener" aria-label="Beta habit tracker on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                        </div>
+                        <ul class="chips" aria-label="Tech stack">
+                            <li>TypeScript</li><li>Express</li><li>Prisma</li><li>Postgres</li><li>Redis</li><li>BullMQ</li><li>AWS S3/SES</li>
+                        </ul>
+                        <ul class="bullets">
+                            <li>Full-stack habit tracker that pushes a notification when each habit is due, even with the app closed; the React PWA and Express API share a TypeScript core so due times match in each user's timezone.</li>
+                            <li>Reminder engine: each habit change triggers a BullMQ job that replans the user's reminders, and a worker claims due ones with Postgres <code>SKIP LOCKED</code> for at-most-once delivery, re-checking completions and snoozes before sending.</li>
+                            <li>Short-lived access tokens with rotating refresh cookies, where reusing an old token signs out the whole session; Redis caching and per-user rate limits; CI tests against real Postgres and Redis.</li>
+                            <li>Cloud exports to S3 via presigned URLs and password-reset email via SES (AWS SDK v3), developed and tested in CI against a local AWS emulator (Floci + Mailpit); Docker Compose dev stack.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="app" id="evalharness" data-title="EvalHarness" data-icon="i-eval" data-w="620" data-h="460" data-parent="projects">
+        <section class="app" id="evalharness" data-material="steel" data-title="EvalHarness" data-icon="eval" data-w="640" data-h="500" data-parent="projects">
             <div class="app-body">
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>EvalHarness <span class="org">· LLM Tool-Use Evaluation</span></h3>
-                        <a class="gel small repo-link" href="https://github.com/rohanbxo/eval-harness" target="_blank" rel="noopener" aria-label="EvalHarness on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-                    </div>
-                    <ul class="chips" aria-label="Tech stack">
-                        <li>Python</li><li>FastAPI</li><li>Celery</li><li>Postgres</li><li>Next.js</li>
-                    </ul>
-                    <ul class="bullets">
-                        <li>Config-driven harness grading how LLMs call tools in multi-turn workflows with deterministic assertions; each scenario runs k times to measure pass<sup>k</sup> consistency, with results tied to a config hash.</li>
-                        <li>Across 4 models and 100 attempts, caught a model obeying a prompt injection that a regex check scored clean, and showed no pair of models was separable at n=25.</li>
-                    </ul>
-                </article>
+                <div class="sheet">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>EvalHarness <span class="org">· LLM Tool-Use Evaluation</span></h3>
+                            <a class="gel small repo-link" href="https://github.com/rohanbxo/eval-harness" target="_blank" rel="noopener" aria-label="EvalHarness on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                        </div>
+                        <ul class="chips" aria-label="Tech stack">
+                            <li>Python</li><li>FastAPI</li><li>Celery</li><li>Postgres</li><li>Next.js</li>
+                        </ul>
+                        <ul class="bullets">
+                            <li>Config-driven harness grading how LLMs call tools in multi-turn workflows with deterministic assertions; each scenario runs k times to measure pass<sup>k</sup> consistency, with results tied to a config hash.</li>
+                            <li>Across 4 models and 100 attempts, caught a model obeying a prompt injection that a regex check scored clean, and showed no pair of models was separable at n=25.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="app" id="skills" data-title="Skills" data-icon="i-skills" data-w="640" data-h="540">
+        <section class="app" id="skills" data-material="steel" data-title="Skills" data-icon="skills" data-w="640" data-h="540">
             <div class="app-body">
-                <h2>Technical skills</h2>
-                <dl class="skills">
-                    <dt>Languages</dt>
-                    <dd>Python, TypeScript, SQL, Bash, Java, C++</dd>
-                    <dt>AI &amp; ML</dt>
-                    <dd>LangGraph, LangChain, LlamaIndex, RAG, Embeddings, Vector Search, Prompt Engineering, LLM Evaluation, PyTorch, Hugging Face Transformers, Fine-tuning, NLP, Vision-Language Models, llama.cpp, vLLM</dd>
-                    <dt>Web &amp; UI</dt>
-                    <dd>React, Next.js, Tailwind CSS, FastAPI, REST APIs, OAuth, JWT</dd>
-                    <dt>Infrastructure</dt>
-                    <dd>AWS SDK (S3, SES), Docker, GitHub Actions, CI/CD, Git, Linux, systemd</dd>
-                    <dt>Systems &amp; Data</dt>
-                    <dd>PostgreSQL, Redis, Chroma, Celery, SQLAlchemy, Pydantic, Langfuse (Observability)</dd>
-                    <dt>Testing</dt>
-                    <dd>pytest, Playwright</dd>
-                    <dt>Certification</dt>
-                    <dd>AWS Certified Cloud Practitioner (in progress)</dd>
-                </dl>
+                <div class="sheet">
+                    <h2>Technical skills</h2>
+                    <dl class="skills">
+                        <dt>Languages</dt>
+                        <dd>Python, TypeScript, SQL, Bash, Java, C++</dd>
+                        <dt>AI &amp; ML</dt>
+                        <dd>LangGraph, LangChain, LlamaIndex, RAG, Embeddings, Vector Search, Prompt Engineering, LLM Evaluation, PyTorch, Hugging Face Transformers, Fine-tuning, NLP, Vision-Language Models, llama.cpp, vLLM</dd>
+                        <dt>Web &amp; UI</dt>
+                        <dd>React, Next.js, Tailwind CSS, FastAPI, REST APIs, OAuth, JWT</dd>
+                        <dt>Infrastructure</dt>
+                        <dd>AWS SDK (S3, SES), Docker, GitHub Actions, CI/CD, Git, Linux, systemd</dd>
+                        <dt>Systems &amp; Data</dt>
+                        <dd>PostgreSQL, Redis, Chroma, Celery, SQLAlchemy, Pydantic, Langfuse (Observability)</dd>
+                        <dt>Testing</dt>
+                        <dd>pytest, Playwright</dd>
+                        <dt>Certification</dt>
+                        <dd>AWS Certified Cloud Practitioner (in progress)</dd>
+                    </dl>
+                </div>
             </div>
         </section>
-        <section class="app" id="education" data-title="Education" data-icon="i-education" data-w="520" data-h="300">
+        <section class="app" id="education" data-material="leather" data-title="Education" data-icon="education" data-w="580" data-h="300">
             <div class="app-body">
-                <h2>Education</h2>
-                <article class="entry">
-                    <div class="entry-head">
-                        <h3>B.E., Computer Science <span class="org">· BITS Pilani</span></h3>
-                        <p class="meta">Sep 2022 – Jul 2026 · Dubai, UAE</p>
-                    </div>
-                    <ul class="bullets">
-                        <li>Thesis: Zero Trust Defences Against Social Engineering in Online Social Networks.</li>
-                    </ul>
-                </article>
+                <div class="sheet">
+                    <h2>Education</h2>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>B.E., Computer Science <span class="org">· BITS Pilani</span></h3>
+                            <p class="meta">Sep 2022 – Jul 2026 · Dubai, UAE</p>
+                        </div>
+                        <ul class="bullets">
+                            <li>Thesis: Zero Trust Defences Against Social Engineering in Online Social Networks.</li>
+                        </ul>
+                    </article>
+                </div>
             </div>
         </section>
-        <section class="app" id="cv" data-title="My CV" data-icon="i-cv" data-w="440" data-h="300">
+        <section class="app" id="cv" data-material="felt" data-title="My CV" data-icon="cv" data-w="480" data-h="270">
             <div class="app-body">
-                <h2>My CV</h2>
-                <div class="hello">
-                    <svg class="hello-icon" aria-hidden="true"><use href="#i-cv"/></svg>
-                    <div>
-                        <p class="file">BurugapalliRohan.pdf</p>
-                        <p class="actions">
-                            <a class="gel warm" href="BurugapalliRohan.pdf" target="_blank" rel="noopener">Open</a>
-                            <a class="gel" href="BurugapalliRohan.pdf" download>Download</a>
-                        </p>
+                <div class="sheet">
+                    <h2>My CV</h2>
+                    <div class="hello">
+                        <img class="hello-icon" src="assets/icons/cv.webp" width="120" height="120" alt="" draggable="false">
+                        <div>
+                            <p class="file">BurugapalliRohan.pdf</p>
+                            <p class="actions">
+                                <a class="gel warm" href="BurugapalliRohan.pdf" target="_blank" rel="noopener">Open</a>
+                                <a class="gel" href="BurugapalliRohan.pdf" download>Download</a>
+                            </p>
+                        </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="app" id="contact" data-title="Contact" data-icon="i-contact" data-w="500" data-h="330">
+        <section class="app" id="contact" data-material="felt" data-title="Contact" data-icon="contact" data-w="600" data-h="270">
             <div class="app-body">
-                <h2>Contact</h2>
-                <p class="mail"><a href="mailto:rohanburugapalli@gmail.com">rohanburugapalli@gmail.com</a> <button type="button" class="gel small" data-copy="rohanburugapalli@gmail.com">Copy</button></p>
-                <p class="actions">
-                    <a class="gel" href="https://linkedin.com/in/rohanburugapalli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-                    <a class="gel" href="https://github.com/rohanbxo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
-                </p>
+                <div class="sheet">
+                    <h2>Contact</h2>
+                    <div class="hello">
+                        <img class="hello-icon" src="assets/icons/contact.webp" width="120" height="120" alt="" draggable="false">
+                        <div>
+                            <p class="mail"><a href="mailto:rohanburugapalli@gmail.com">rohanburugapalli@gmail.com</a> <button type="button" class="gel small" data-copy="rohanburugapalli@gmail.com">Copy</button></p>
+                            <p class="actions">
+                                <a class="gel" href="https://linkedin.com/in/rohanburugapalli" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+                                <a class="gel" href="https://github.com/rohanbxo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
-        <section class="app" id="bin" data-title="Recycle Bin" data-icon="i-bin" data-w="460" data-h="300" data-status="1 item">
+        <section class="app" id="bin" data-material="glass" data-title="Recycle Bin" data-icon="bin" data-w="500" data-h="330" data-status="1 item">
             <div class="app-body">
-                <div class="hello">
-                    <svg class="hello-icon" aria-hidden="true"><use href="#i-bin"/></svg>
-                    <div>
-                        <p class="file">Star Wars website</p>
-                        <p>The old version of this site. The whole CV scrolled by like an opening crawl.</p>
-                        <p class="force">May the Force be with you.</p>
+                <div class="sheet">
+                    <div class="hello">
+                        <img class="hello-icon" src="assets/icons/bin.webp" width="120" height="120" alt="" draggable="false">
+                        <div>
+                            <p class="file">Star Wars website</p>
+                            <p>The old version of this site. The whole CV scrolled by like an opening crawl.</p>
+                            <p class="force">May the Force be with you.</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -407,12 +322,12 @@
 
     <nav class="dock chrome" aria-label="Dock">
         <ul id="dock">
-            <li><button type="button" data-open="about" aria-label="About Me"><svg aria-hidden="true"><use href="#i-about"/></svg><span class="tip" aria-hidden="true">About Me</span></button></li>
-            <li><button type="button" data-open="experience" aria-label="Experience"><svg aria-hidden="true"><use href="#i-experience"/></svg><span class="tip" aria-hidden="true">Experience</span></button></li>
-            <li><button type="button" data-open="projects" aria-label="Projects"><svg aria-hidden="true"><use href="#i-projects"/></svg><span class="tip" aria-hidden="true">Projects</span></button></li>
-            <li><button type="button" data-open="skills" aria-label="Skills"><svg aria-hidden="true"><use href="#i-skills"/></svg><span class="tip" aria-hidden="true">Skills</span></button></li>
-            <li><button type="button" data-open="cv" aria-label="My CV"><svg aria-hidden="true"><use href="#i-cv"/></svg><span class="tip" aria-hidden="true">My CV</span></button></li>
-            <li><button type="button" data-open="contact" aria-label="Contact"><svg aria-hidden="true"><use href="#i-contact"/></svg><span class="tip" aria-hidden="true">Contact</span></button></li>
+            <li><button type="button" data-open="about" aria-label="About Me"><img src="assets/icons/about.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">About Me</span></button></li>
+            <li><button type="button" data-open="experience" aria-label="Experience"><img src="assets/icons/experience.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">Experience</span></button></li>
+            <li><button type="button" data-open="projects" aria-label="Projects"><img src="assets/icons/projects.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">Projects</span></button></li>
+            <li><button type="button" data-open="skills" aria-label="Skills"><img src="assets/icons/skills.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">Skills</span></button></li>
+            <li><button type="button" data-open="cv" aria-label="My CV"><img src="assets/icons/cv.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">My CV</span></button></li>
+            <li><button type="button" data-open="contact" aria-label="Contact"><img src="assets/icons/contact.webp" width="120" height="120" alt="" draggable="false"><span class="tip" aria-hidden="true">Contact</span></button></li>
         </ul>
     </nav>
 

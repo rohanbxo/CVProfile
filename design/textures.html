@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Source of assets/leather.webp, steel.webp, felt.webp and paper.webp: four 256px tiles that repeat without a seam.
+     Save each middle square: open at 2048x512, then crop 256x256 at (128 + 512n, 128). -->
+<html lang="en">
+<head><meta charset="UTF-8"><title>Textures</title><style>body { margin: 0; } svg { display: block; }</style></head>
+<body>
+<script>
+// name, noise frequency, octaves, light colour, surface depth, highlight
+const tiles = [
+    ['leather', '.16', 3, '#87491f', 1.5, 0.25],
+    ['steel', '0 .7', 3, '#c3ccd3', 0.55, 0],
+    ['felt', '.45', 2, '#4c9fd4', 1.1, 0],
+    ['paper', '.09', 5, '#fcfcfa', 0.35, 0],
+];
+document.body.innerHTML = `<svg width="2048" height="512">${tiles.map(([n, f, o, c, d, s], i) => `
+    <filter id="${n}" filterUnits="userSpaceOnUse" x="${i * 512}" y="0" width="512" height="512" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="${f}" numOctaves="${o}" seed="7" stitchTiles="stitch" x="${i * 512}" y="0" width="256" height="256"/>
+        <feTile x="${i * 512}" y="0" width="512" height="512"/>
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="h"/>
+        <feDiffuseLighting in="h" surfaceScale="${d}" diffuseConstant="1.16" lighting-color="${c}" result="l"><feDistantLight azimuth="250" elevation="60"/></feDiffuseLighting>
+        <feSpecularLighting in="h" surfaceScale="${d}" specularConstant="${s}" specularExponent="18" lighting-color="#ffe2c0" result="s"><feDistantLight azimuth="250" elevation="50"/></feSpecularLighting>
+        <feComposite in="l" in2="s" operator="arithmetic" k2="1" k3="1"/>
+    </filter><rect x="${i * 512}" width="512" height="512" filter="url(#${n})"/>`).join('')}</svg>`;
+</script>
+</body>
+</html>
