@@ -10,18 +10,20 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step.
 - `data-title`, `data-icon`, `data-w` and `data-h` on a section set its window's title, icon and first size.
 - Any button or link with `data-open="<section id>"` opens that window. `…/CVProfile/#experience` opens straight to one.
 - Phones get a home screen and full-screen windows.
+- The start-up screen takes about a second, and any key or tap skips it.
 
 ## Files
 - `index.html`: the CV and the desktop's bars
 - `style.css`: the look; numbered parts are listed at the top
-- `main.js`: windows, dock, icons, menu, Escape
-- `assets/`: icons, textures, wallpaper, font (Open Sans, SIL Open Font License) and favicon
-- `design/`: the sources of the pictures: `icons.py` (3D models, rendered with Blender), `textures.html` and `wallpaper.html`. The site doesn't load these.
+- `main.js`: windows, dock, icons, menu, start-up screen, Escape
+- `pip.js`: Pip, the glass orb who lives on the desktop. Pip stays below the windows and rests only on free spots; visitors can hide Pip from the main menu. The lines Pip says are at the top.
+- `assets/`: icons, Pip's layers, textures, wallpaper, font (Open Sans, SIL Open Font License) and favicon
+- `design/`: the sources of the pictures: `icons.py` (3D models, rendered with Blender), `characters.py` (Pip; `--parts` renders the layers), `textures.html` and `wallpaper.html`. The site doesn't load these.
 - `BurugapalliRohan.pdf`: the full CV
 
 ## Must not break
 - The address and the name `BurugapalliRohan.pdf`: the room links to both.
-- The "Framed inside Rohan's Room" block in `main.js`: Escape closes the menu, window or Quick CV page first, and only then goes to the room.
+- The "Framed inside Rohan's Room" block in `main.js`: Escape closes the start-up screen, menu, window or Quick CV page first, and only then goes to the room.
 
 ## Run locally
 ```sh

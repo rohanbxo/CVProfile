@@ -23,6 +23,13 @@
 
     <div class="wallpaper" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
+    <!-- Start-up screen: over in about a second, and any key or tap skips it. -->
+    <div class="boot" id="boot" aria-hidden="true">
+        <img src="assets/icons/daybreak.webp" width="120" height="120" alt="">
+        <p>Daybreak</p>
+        <div class="boot-bar"><i></i></div>
+    </div>
+
     <header class="menubar chrome">
         <button type="button" class="orb" id="orb" aria-label="Main menu" aria-expanded="false" aria-controls="menu"><img src="assets/icons/daybreak.webp" width="120" height="120" alt="" draggable="false"></button>
         <strong>Daybreak</strong>
@@ -52,6 +59,7 @@
                 <li><a href="https://linkedin.com/in/rohanburugapalli" target="_blank" rel="noopener">LinkedIn</a></li>
                 <li><a href="https://github.com/rohanbxo" target="_blank" rel="noopener">GitHub</a></li>
                 <li><button type="button" id="show-desktop">Show desktop</button></li>
+                <li><button type="button" id="toggle-pip">Hide Pip</button></li>
             </ul>
         </div>
     </nav>
@@ -313,6 +321,7 @@
                             <p class="file">Star Wars website</p>
                             <p>The old version of this site. The whole CV scrolled by like an opening crawl.</p>
                             <p class="force">May the Force be with you.</p>
+                            <p class="actions"><button type="button" class="gel small" id="crawl-button">Play it once more</button></p>
                         </div>
                     </div>
                 </div>
@@ -333,6 +342,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+    <script src="pip.js" defer></script>
     <script src="main.js" onerror="document.documentElement.className = ''"></script>
 </body>
 </html>

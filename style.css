@@ -597,6 +597,98 @@ h3 { font-size: 16.5px; line-height: 1.35; color: #0b4f86; font-weight: 700; }
 }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
+/* 8b --------------------------------------------- start-up, Pip, secrets */
+.boot { display: none; }
+.desk .boot {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    background: radial-gradient(ellipse 70% 45% at 50% 108%, #fffbe2, rgba(255, 240, 180, 0.6) 40%, rgba(255, 255, 255, 0)), linear-gradient(#1479cf, #6cc6f5 62%, #dff7ff);
+    transition: opacity 280ms, visibility 280ms;
+}
+.desk .boot.done { opacity: 0; visibility: hidden; pointer-events: none; }
+.boot img { width: 132px; height: 132px; filter: drop-shadow(0 8px 12px rgba(0, 40, 80, 0.5)); animation: rise 600ms var(--spring) both; }
+.boot p { font-size: 34px; font-weight: 300; color: #fff; text-shadow: 0 2px 6px rgba(0, 50, 100, 0.7); }
+.boot-bar { width: 190px; height: 16px; padding: 3px; border-radius: 9px; background: rgba(0, 50, 100, 0.35); box-shadow: inset 0 2px 4px rgba(0, 30, 70, 0.6), 0 1px 0 rgba(255, 255, 255, 0.8); }
+.boot-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(#f4ffd2, #8bdc3a 48%, #57b312 52%, #c4f56d); transform-origin: left; animation: fill 800ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(46px) scale(0.8); } }
+@keyframes fill { from { transform: scaleX(0.03); } }
+
+/* Pip stays below the windows (z 10 and up), so it can never cover their text. */
+.pip {
+    --s: 108px;
+    position: fixed;
+    z-index: 5;
+    left: 0;
+    top: 0;
+    width: var(--s);
+    height: var(--s);
+    pointer-events: none;
+    transition: transform 2s cubic-bezier(0.45, 0.05, 0.35, 1);
+}
+.pip[hidden], .plain .pip { display: none; }
+.pip.away { visibility: hidden; }
+.pip.away * { visibility: hidden !important; }
+.pip-bob, .pip-tilt { width: 100%; height: 100%; }
+.pip-bob { animation: bob 3.6s ease-in-out infinite; }
+.pip-tilt { position: relative; transition: transform 500ms var(--spring); transform: rotate(var(--tilt, 0deg)); }
+.pip img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.pip .body { filter: drop-shadow(0 5px 4px rgba(0, 35, 60, 0.38)); }
+.pip .face { transition: transform 160ms ease-out; transform: translate(var(--lx, 0), var(--ly, 0)); }
+.pip .hand { left: 90%; top: 45%; width: 10.5%; height: auto; transition: transform 350ms var(--spring); }
+.pip .hand.l { left: 0; }
+.pip-hit { position: absolute; left: 14%; top: 24%; width: 72%; height: 74%; border-radius: 50%; }
+.pip.still .pip-hit { pointer-events: auto; }
+.pip [data-mood] { visibility: hidden; }
+.pip[data-mood='hello'] [data-mood~='hello'], .pip[data-mood='happy'] [data-mood~='happy'], .pip[data-mood='asleep'] [data-mood~='asleep'] { visibility: visible; }
+.pip.blink .face { transform: translate(var(--lx, 0), calc(var(--ly, 0px) + 6%)) scaleY(0.88); }
+.pip[data-mood='happy'] .pip-bob { animation: hop 520ms var(--spring) 2; }
+.pip[data-mood='happy'] .hand { transform: translateY(-190%) rotate(18deg); }
+.pip[data-mood='asleep'] .pip-bob { animation-duration: 6s; }
+.pip[data-mood='asleep'] .hand { transform: translateY(75%); }
+.pip.spin .pip-tilt { animation: spin 900ms ease-in-out; }
+.pip-puff { position: absolute; left: 50%; top: 12%; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.9); background: radial-gradient(circle at 32% 28%, #fff, rgba(200, 240, 255, 0.35) 45%, rgba(255, 255, 255, 0.55)); animation: puff 2.4s ease-out both; }
+@keyframes bob { 50% { transform: translateY(-7px); } }
+@keyframes hop { 40% { transform: translateY(-20px) scale(0.97, 1.04); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes puff { from { opacity: 0; transform: scale(0.3); } 25% { opacity: 1; } to { opacity: 0; transform: translate(var(--dx, 14px), -84px) scale(var(--ds, 1.2)); } }
+
+.pip-says {
+    position: fixed;
+    z-index: 780;
+    max-width: 216px;
+    padding: 9px 15px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #0b3f69;
+    text-shadow: 0 1px 0 #fff;
+    background: linear-gradient(rgba(255, 255, 255, 0.98), rgba(236, 249, 255, 0.96) 48%, rgba(214, 240, 252, 0.96) 52%, rgba(244, 253, 255, 0.98));
+    border: 1px solid #4f9cc4;
+    box-shadow: inset 0 0 0 1px #fff, 0 6px 14px rgba(0, 35, 65, 0.4);
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 180ms;
+}
+.pip-says.show { opacity: 1; }
+.plain .pip-says { display: none; }
+
+.wallpaper i.popped { visibility: hidden; }
+.wallpaper i.popped::after { content: ''; position: absolute; inset: 0; visibility: visible; border-radius: 50%; border: 3px dotted rgba(255, 255, 255, 0.95); opacity: 0; animation: pop-out 380ms ease-out; }
+@keyframes pop-out { from { opacity: 1; transform: scale(0.85); } to { opacity: 0; transform: scale(1.45); } }
+
+.crawl { position: fixed; inset: 0; z-index: 1900; overflow: hidden; perspective: 420px; color: #fce81f; background: radial-gradient(1px 1px at 20% 30%, #fff, transparent), radial-gradient(1.5px 1.5px at 60% 15%, #fff, transparent), radial-gradient(1px 1px at 80% 60%, #fff, transparent), radial-gradient(2px 2px at 35% 75%, #fff, transparent), radial-gradient(1px 1px at 90% 25%, #fff, transparent), #000; background-size: 230px 210px, 310px 290px, 190px 250px, 410px 370px, 270px 330px, auto; }
+.crawl-text { position: absolute; left: 50%; bottom: 0; width: min(640px, 84vw); margin-left: max(-320px, -42vw); text-align: center; transform-origin: 50% 100%; animation: crawl 17s linear both; }
+.crawl-text > * { margin: 0 0 22px; color: inherit; font-weight: 700; font-style: normal; font-size: clamp(22px, 4.4vw, 34px); line-height: 1.4; }
+.crawl .gel { position: absolute; right: 18px; bottom: 18px; }
+@keyframes crawl { from { transform: rotateX(24deg) translateY(100%); } to { transform: rotateX(24deg) translateY(-190vh); } }
+
 /* 9 ------------------------------------------------- Quick CV: plain page */
 .plain-bar { display: none; }
 .plain, .plain body { height: auto; overflow: visible; }
@@ -705,11 +797,14 @@ h2 { font-size: 21px; line-height: 1.3; color: #0b4f86; margin-bottom: 12px; pad
     .hello-icon { width: 88px; height: 88px; }
     h1 { font-size: 25px; }
     .toast { bottom: 110px; }
+    .pip { --s: 96px; }
+
 }
 
 /* People who ask for less movement or less see-through get it. */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
+    .crawl-text { bottom: 22vh; }
     .wallpaper i { bottom: auto; top: calc(var(--s) * 5 + 40px); }
 }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {

@@ -2,13 +2,15 @@
 
     bl/bin/python design/characters.py OUT_DIR [dew|pip|honey ...] [--size 512] [--samples 96]
 
-Each is rendered in three moods: hello, happy and asleep.
+Each is rendered in three moods: hello, happy and asleep. Rohan chose Pip, who moves on the site in
+separate layers (assets/pip/): add --parts to render those instead.
 """
 import math
 import sys
 from math import cos, pi, radians, sin
 
 import bpy
+from mathutils import Vector
 
 import icons as I
 from icons import M, ball, group, lathe, mat, path, plate, ring
@@ -27,7 +29,6 @@ def on_front(shape, x, z):
     dg = bpy.context.evaluated_depsgraph_get()
     ev = shape.evaluated_get(dg)
     inv = ev.matrix_world.inverted()
-    from mathutils import Vector
     o, d = inv @ Vector((x, -5, z)), inv.to_3x3() @ Vector((0, 1, 0))
     hit, loc, _, _ = ev.ray_cast(o, d)
     return (ev.matrix_world @ loc).y if hit else 0
@@ -98,6 +99,7 @@ def dew(mood):
         up = 0.3 if mood == 'hello' and s == 1 else 0
         ball(skin, 0.13, (s * (a[0] + up * 0.15), -0.12, a[1] - 0.12 + up), (0.85, 0.85, 1.25), g)
     face(body, mood, -0.1 * squash, 0.24, 0.115, g)
+    return g
 
 
 def leaf(m, length, width, turn, parent):
@@ -137,6 +139,7 @@ def pip(mood):
         up = {'hello': 0.32 if s == 1 else 0, 'happy': 0.36, 'asleep': -0.14}[mood]
         ball(mat('f4fdff', 0.05, coat=1, glass=0.35, emit=0.1), 0.12, (s * 0.97, -0.15, -0.12 + up), (0.9, 0.9, 1.15), g)
     face(shell, mood, -0.12, 0.25, 0.125, g)
+    return g
 
 
 def honey(mood):
@@ -175,29 +178,66 @@ def honey(mood):
     if mood != 'asleep':
         bubbles([(0.36, 0, crown + 0.3, 0.07), (0.2, 0, crown + 0.46, 0.045), (0.46, 0, crown + 0.46, 0.03)], g)
     face(body, mood, -0.04 * squash, 0.25, 0.115, g, cheek='ff6a3a')
+    return g
 
 
 CAST = {'dew': dew, 'pip': pip, 'honey': honey}
 
 
+# Pip's layers: file name -> (mood, what to show). Faces and hands move on their own in pip.js.
+PARTS = {'body': ('hello', 'body'), 'body-asleep': ('asleep', 'body'), 'face': ('hello', 'face'), 'face-happy': ('happy', 'face'),
+         'face-asleep': ('asleep', 'face'), 'hand': ('hello', 'hand')}
+
+
+def part_of(o):
+    """Which layer a piece of Pip belongs to, by where it sits: hands beside the orb, the face just in front of it."""
+    if o.type == 'EMPTY':
+        return None
+    pts = [o.matrix_world @ Vector(c) for c in o.bound_box]
+    x, y = (sum(p[i] for p in pts) / 8 for i in (0, 1))
+    return 'hand' if abs(x) > 0.85 else 'face' if y < -0.5 else 'body'
+
+
+def render_parts(out):
+    for name, (mood, show) in PARTS.items():
+        g = stage('pip', mood)
+        g.rotation_euler, g.location = (0, 0, 0), (0, 0, -0.18)
+        bpy.context.view_layer.update()
+        for o in bpy.data.objects:
+            if o.type in ('MESH', 'CURVE'):
+                right = (o.matrix_world @ Vector(o.bound_box[0])).x > 0
+                o.hide_render = part_of(o) != show or (show == 'hand' and not right)
+        bpy.context.scene.render.filepath = f'{out}/{name}.png'
+        bpy.ops.render.render(write_still=True)
+
+
 def main():
     args = sys.argv[1:]
+    parts = '--parts' in args
+    args = [a for a in args if a != '--parts']
     opts = {'--size': 512, '--samples': 96}
     for k in opts:
         if k in args:
             i = args.index(k)
             opts[k] = int(args[i + 1])
             del args[i:i + 2]
+    global stage
+
+    def stage(name, mood):
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        I.materials()
+        I.studio(opts['--size'], opts['--samples'], True)
+        cam = bpy.context.scene.camera
+        cam.location = (0, -10, 1.4)
+        cam.rotation_euler = (-cam.location).to_track_quat('-Z', 'Y').to_euler()
+        cam.data.ortho_scale = 2.7
+        return CAST[name](mood)
+
+    if parts:
+        return render_parts(args[0])
     for name in args[1:] or CAST:
         for mood in ('hello', 'happy', 'asleep'):
-            bpy.ops.wm.read_factory_settings(use_empty=True)
-            I.materials()
-            I.studio(opts['--size'], opts['--samples'], True)
-            cam = bpy.context.scene.camera
-            cam.location = (0, -10, 1.4)
-            cam.rotation_euler = (-cam.location).to_track_quat('-Z', 'Y').to_euler()
-            cam.data.ortho_scale = 2.7
-            CAST[name](mood)
+            stage(name, mood)
             bpy.context.scene.render.filepath = f'{args[0]}/{name}-{mood}.png'
             bpy.ops.render.render(write_still=True)
 

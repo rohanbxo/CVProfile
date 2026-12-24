@@ -53,6 +53,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Tells Pip (pip.js) that windows opened, closed or moved.
+    const changed = () => document.dispatchEvent(new Event('desk:change'));
+
     // Keep a window's size sensible and its title bar within reach.
     function place(win, box) {
         const W = window.innerWidth, H = window.innerHeight;
@@ -60,6 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
         win.box = { w, h, x: clamp(box.x, 90 - w, W - 90), y: clamp(box.y, BAR, H - DOCK) };
         const b = win.max ? { x: 0, y: BAR, w: W, h: H - BAR - DOCK } : win.box;
         for (const k in b) win.el.style.setProperty(`--${k}`, `${Math.round(b[k])}px`);
+        changed();
     }
 
     let opened = 0;
@@ -92,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.chrome').forEach((el) => { el.inert = covered; });
         $('front').textContent = front ? front.title : '';
         drawDock();
+        changed();
     }
 
     function focusWindow(win) {
@@ -371,14 +376,70 @@ document.addEventListener('DOMContentLoaded', () => {
         else open(id, inMenu ? orb : link);
     });
 
+    // --- Start-up screen ------------------------------------------------
+    // The room covers this page until it has loaded, so in
+    // there the second starts at that point.
+    const boot = $('boot');
+    let booting = !reducedMotion.matches && !window.location.hash;
+    function endBoot() {
+        if (!booting) return false;
+        booting = false;
+        boot.classList.add('done');
+        setTimeout(() => boot.remove(), 300);
+        return true;
+    }
+    if (booting) {
+        document.addEventListener('pointerdown', endBoot, { once: true });
+        document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') endBoot(); }, { once: true });
+        if (window.parent === window) setTimeout(endBoot, 900);
+        else window.addEventListener('load', () => setTimeout(endBoot, 900));
+    } else boot.remove();
+
+    // --- Secret: the bin plays the old site's opening crawl once more -------
+    let crawl = null;
+    function endCrawl() {
+        crawl.remove();
+        crawl = null;
+        $('crawl-button').focus({ preventScroll: true });
+    }
+    $('crawl-button').addEventListener('click', () => {
+        crawl = document.createElement('div');
+        crawl.className = 'crawl';
+        crawl.innerHTML = '<div class="crawl-text"></div><button type="button" class="gel">Close</button>';
+        // The words are the page's own.
+        crawl.firstChild.append(...['h1', '.role', '.tagline'].map((s) => $('about').querySelector(s).cloneNode(true)), document.querySelector('.force').cloneNode(true));
+        document.body.append(crawl);
+        const here = crawl;
+        crawl.firstChild.addEventListener('animationend', () => { if (crawl === here) endCrawl(); });
+        crawl.addEventListener('click', endCrawl);
+        // Close is the only control, so Tab stays on it (and Esc stays with us).
+        crawl.addEventListener('keydown', (e) => { if (e.key === 'Tab') e.preventDefault(); });
+        crawl.lastChild.focus({ preventScroll: true });
+    });
+    document.addEventListener('focusin', (e) => { if (crawl && !crawl.contains(e.target)) crawl.lastChild.focus(); });
+
+    // --- Secret: the bubbles pop ------------------------------------------
+    $('icons').parentNode.addEventListener('pointerdown', (e) => {
+        if (e.target.closest('button')) return;
+        const bubble = [...document.querySelectorAll('.wallpaper i')].find((b) => {
+            const r = b.getBoundingClientRect();
+            return Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) < r.width / 2 + 6;
+        });
+        if (!bubble || bubble.classList.contains('popped')) return;
+        bubble.classList.add('popped');
+        setTimeout(() => bubble.classList.remove('popped'), 9000);
+    });
+
     // --- Escape ---------------------------------------------------------
-    // Close the top thing first: menu, then front window, then the Quick CV
+    // Close the top thing first: start-up screen or crawl, menu, then front window, then the Quick CV
     // page. With nothing left to close, the key goes on to the room (below).
     // Must be registered before the room's listener.
     document.addEventListener('keydown', (e) => {
         if (e.key !== 'Escape' || e.defaultPrevented) return;
         if (e.repeat) { e.preventDefault(); return; } // holding the key must not fall through to the room
-        if (!menu.hidden) toggleMenu(false);
+        if (endBoot()) { /* the start-up screen was still showing */ }
+        else if (crawl) endCrawl();
+        else if (!menu.hidden) toggleMenu(false);
         else if (root.classList.contains('plain')) showPlain(false);
         else if (order.length) close(order[order.length - 1]);
         else return;
