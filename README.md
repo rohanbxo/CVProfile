@@ -1,29 +1,29 @@
 # CVProfile
 
-A long time ago in a galaxy far, far away... a CV learned to scroll like an opening crawl.
+The personal site of Rohan Burugapalli, AI/ML Engineer: a small, made-up computer desktop called **Daybreak**, in the glossy Frutiger Aero style of about 2004–2012. Live at https://rohanbxo.github.io/CVProfile/, and inside the computer in https://beerohan.com.
 
-CVProfile is the personal site of Rohan Burugapalli, AI/ML Engineer. It is a plain static page: experience, projects, skills and education scroll through a 3D folded panel over a starfield, in Star Wars yellow.
+Plain HTML, CSS and JavaScript. No frameworks, no build step.
 
-## Features
-- 3D "folded scroll": the content runs through tilted top, centre and bottom panels
-- Space-rocket cursor (with a boosted flame over links and buttons) and an exhaust trail
-- Canvas starfield with slow twinkle and scroll parallax
-- Rocket launch loader, scroll progress rail, always-visible CV link
-- Click the email icon to copy the address (falls back to your mail app)
-- Respects `prefers-reduced-motion`; touch devices get the normal cursor and no trail
-- No frameworks, no build step
+## How it works
+- The CV text is in `index.html`, once. Each `<section class="app">` is a window on the desktop and a chapter of the plain Quick CV page (`#quick`). Without JavaScript the page shows as that plain page.
+- `data-title`, `data-icon`, `data-w` and `data-h` on a section set its window's title, icon and first size.
+- Any button or link with `data-open="<section id>"` opens that window. `…/CVProfile/#experience` opens straight to one.
+- Phones get a home screen and full-screen windows.
 
 ## Files
-- `index.html`: page structure and CV content
-- `style.css`: theme, 3D folds, cursor, layout
-- `main.js`: fold mirroring and scroll, starfield, exhaust trail, email copy
-- `assets/`: rocket cursors (SVG + 32×32 PNG fallbacks) and favicon
+- `index.html`: the CV, the icons (SVG symbols) and the desktop's bars
+- `style.css`: the look; numbered parts are listed at the top
+- `main.js`: windows, dock, icons, menu, Escape
+- `assets/`: wallpaper, font (Open Sans, SIL Open Font License) and favicon
+- `design/wallpaper.html`: the source of the wallpaper
 - `BurugapalliRohan.pdf`: the full CV
+
+## Must not break
+- The address and the name `BurugapalliRohan.pdf`: the room links to both.
+- The "Framed inside Rohan's Room" block in `main.js`: Escape closes the menu, window or Quick CV page first, and only then goes to the room.
 
 ## Run locally
 ```sh
 python3 -m http.server
 ```
 Then open http://localhost:8000.
-
-May the Force be with you.

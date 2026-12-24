@@ -1,22 +1,389 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const EMAIL = 'rohanburugapalli@gmail.com';
+    const root = document.documentElement;
+    const $ = (id) => document.getElementById(id);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    // Phones and small screens get the lighter rendering path.
-    const mobile = window.matchMedia('(hover: none) and (pointer: coarse), (max-width: 768px)');
+    // Phones get a home screen and full-screen windows. Same query as in style.css, part 10.
+    const PHONE = window.matchMedia('(max-width: 768px), (max-height: 480px) and (pointer: coarse)');
+    const BAR = 34, DOCK = 88, MIN_W = 300, MIN_H = 200;
 
-    // --- Loader ---------------------------------------------------------
-    const loader = document.getElementById('loader');
-    const removeLoader = () => loader.remove();
-    if (reducedMotion.matches) {
-        removeLoader();
-    } else {
-        setTimeout(() => {
-            loader.classList.add('hidden');
-            loader.addEventListener('transitionend', removeLoader, { once: true });
-            setTimeout(removeLoader, 600); // in case transitionend never fires
-        }, 1000);
+    // --- Windows --------------------------------------------------------
+    // Every .app section of the page is a window. `order` lists the open ones
+    // that are not minimised, back to front.
+    const apps = new Map();
+    let order = [];
+    const clamp = (n, lo, hi) => Math.max(lo, Math.min(n, Math.max(lo, hi)));
+    const use = (id) => `<svg aria-hidden="true"><use href="#${id}"/></svg>`;
+    const glyph = (d) => `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${d}"/></svg>`;
+
+    document.querySelectorAll('.app').forEach((el) => {
+        const { title, icon, status } = el.dataset;
+        el.tabIndex = -1;
+        el.insertAdjacentHTML('afterbegin', `<div class="titlebar">${use(icon)}
+            <button type="button" class="grip" aria-label="${title}: arrow keys move this window, Shift and arrow keys resize it">${title}</button>
+            <button type="button" class="ctl min-btn" aria-label="Minimise ${title}">${glyph('M2 9h8')}</button>
+            <button type="button" class="ctl max-btn" aria-label="Maximise ${title}">${glyph('M2 2h8v8H2z')}</button>
+            <button type="button" class="ctl close" aria-label="Close ${title}">${glyph('M2 2l8 8M10 2l-8 8')}</button></div>`);
+        if (status) el.insertAdjacentHTML('beforeend', `<div class="status">${status}</div>`);
+        ['n', 's', 'w', 'e', 'nw', 'ne', 'sw', 'se'].forEach((side) => {
+            el.insertAdjacentHTML('beforeend', `<div class="edge ${side}" data-side="${side}"></div>`);
+        });
+        el.querySelector('.app-body').tabIndex = 0;
+
+        const win = { id: el.id, el, title, icon, state: 'closed', max: false, box: null, opener: null };
+        apps.set(el.id, win);
+
+        el.addEventListener('pointerdown', () => focusWindow(win));
+        el.addEventListener('focusin', () => focusWindow(win));
+        el.querySelector('.min-btn').addEventListener('click', () => minimise(win));
+        el.querySelector('.max-btn').addEventListener('click', () => maximise(win));
+        el.querySelector('.close').addEventListener('click', () => close(win));
+
+        const bar = el.querySelector('.titlebar');
+        bar.addEventListener('dblclick', (e) => { if (!e.target.closest('.ctl')) maximise(win); });
+        bar.addEventListener('pointerdown', (e) => { if (!e.target.closest('.ctl')) dragWindow(e, win, ''); });
+        el.querySelectorAll('.edge').forEach((edge) => {
+            edge.addEventListener('pointerdown', (e) => dragWindow(e, win, edge.dataset.side));
+        });
+        el.querySelector('.grip').addEventListener('keydown', (e) => {
+            const step = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+            if (!step || PHONE.matches || win.max) return;
+            e.preventDefault();
+            const b = win.box;
+            place(win, e.shiftKey ? { ...b, w: b.w + step[0], h: b.h + step[1] } : { ...b, x: b.x + step[0], y: b.y + step[1] });
+        });
+    });
+
+    // Keep a window's size sensible and its title bar within reach.
+    function place(win, box) {
+        const W = window.innerWidth, H = window.innerHeight;
+        const w = clamp(box.w, MIN_W, W), h = clamp(box.h, MIN_H, H - BAR);
+        win.box = { w, h, x: clamp(box.x, 90 - w, W - 90), y: clamp(box.y, BAR, H - DOCK) };
+        const b = win.max ? { x: 0, y: BAR, w: W, h: H - BAR - DOCK } : win.box;
+        for (const k in b) win.el.style.setProperty(`--${k}`, `${Math.round(b[k])}px`);
     }
+
+    let opened = 0;
+    function firstBox(win) {
+        const W = window.innerWidth, room = window.innerHeight - BAR - DOCK;
+        const w = Math.min(+win.el.dataset.w, W - 40), h = Math.min(+win.el.dataset.h, room - 16);
+        const step = (opened++ % 5) * 30;
+        return {
+            w, h,
+            x: clamp((W - w) / 2 - 40 + step, 20, W - w - 20),
+            y: BAR + clamp((room - h) * 0.4 - 20 + step, 8, room - h - 8),
+        };
+    }
+
+    // Redraw everything that depends on which windows are open.
+    function sync() {
+        const front = order[order.length - 1];
+        const plain = root.classList.contains('plain');
+        const covered = PHONE.matches && !!front && !plain;
+        apps.forEach((win) => {
+            const open = win.state === 'open';
+            win.el.classList.toggle('open', open);
+            win.el.classList.toggle('front', win === front);
+            win.el.classList.toggle('max', win.max);
+            win.el.style.zIndex = open && !PHONE.matches ? 10 + order.indexOf(win) : '';
+            win.el.inert = !plain && (!open || (covered && win !== front));
+            if (plain) { win.el.removeAttribute('role'); win.el.removeAttribute('aria-label'); }
+            else { win.el.setAttribute('role', 'dialog'); win.el.setAttribute('aria-label', win.title); }
+        });
+        document.querySelectorAll('.chrome').forEach((el) => { el.inert = covered; });
+        $('front').textContent = front ? front.title : '';
+        drawDock();
+    }
+
+    function focusWindow(win) {
+        if (win.state !== 'open' || order[order.length - 1] === win) return;
+        order = order.filter((w) => w !== win).concat(win);
+        sync();
+    }
+
+    function open(id, opener) {
+        if (id === 'quick') return showPlain(true);
+        const win = apps.get(id);
+        if (!win) return;
+        if (root.classList.contains('plain')) showPlain(false);
+        win.el.getAnimations().forEach((a) => a.cancel());
+        win.el.classList.remove('leaving');
+        if (win.state !== 'open') {
+            const wasMinimised = win.state === 'minimised';
+            win.state = 'open';
+            place(win, win.box || firstBox(win));
+            order.push(win);
+            if (opener) win.opener = opener;
+            sync();
+            if (wasMinimised) swoop(win, true);
+            else {
+                win.el.classList.add('opening');
+                win.el.addEventListener('animationend', () => win.el.classList.remove('opening'), { once: true });
+            }
+        }
+        focusWindow(win);
+        win.el.focus({ preventScroll: true });
+    }
+
+    function leave(win, state) {
+        win.state = state;
+        order = order.filter((w) => w !== win);
+        win.el.classList.remove('opening');
+        // Give the keyboard somewhere sensible to go next.
+        const back = win.opener && win.opener.isConnected && win.opener.offsetParent ? win.opener : null;
+        sync();
+        const next = order[order.length - 1];
+        const target = back && !back.closest('[inert]') ? back : next ? next.el : $('orb');
+        target.focus({ preventScroll: true });
+    }
+
+    function close(win) {
+        if (win.state !== 'open') return;
+        win.max = false;
+        leave(win, 'closed');
+        play(win, [{ opacity: 1 }, { opacity: 0, transform: 'scale(0.95)' }], 150);
+    }
+
+    function minimise(win) {
+        if (win.state !== 'open') return;
+        leave(win, 'minimised');
+        swoop(win, false);
+    }
+
+    function maximise(win) {
+        if (PHONE.matches) return;
+        win.max = !win.max;
+        const btn = win.el.querySelector('.max-btn');
+        btn.setAttribute('aria-label', `${win.max ? 'Restore' : 'Maximise'} ${win.title}`);
+        place(win, win.box);
+        sync();
+    }
+
+    // Play a leaving animation, then hide the window.
+    function play(win, frames, duration) {
+        if (reducedMotion.matches) return;
+        win.el.classList.add('leaving');
+        const a = win.el.animate(frames, { duration, easing: 'ease-in' });
+        a.onfinish = () => win.el.classList.remove('leaving');
+    }
+
+    // The window narrows and pours into (or out of) its dock icon.
+    function swoop(win, out) {
+        if (reducedMotion.matches || PHONE.matches) return;
+        const target = document.querySelector(`#dock [data-open="${win.id}"]`);
+        if (!target) return;
+        win.el.classList.add('leaving');
+        const a = win.el.getBoundingClientRect(), b = target.getBoundingClientRect();
+        win.el.classList.remove('leaving');
+        const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+        const frames = [
+            { transform: 'none', opacity: 1, clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' },
+            { transform: `translate(${dx * 0.35}px, ${dy * 0.3}px) scale(0.8, 0.85)`, opacity: 0.95, clipPath: 'polygon(0 0, 100% 0, 68% 100%, 32% 100%)', offset: 0.45 },
+            { transform: `translate(${dx}px, ${dy}px) scale(0.07)`, opacity: 0.2, clipPath: 'polygon(10% 0, 90% 0, 60% 100%, 40% 100%)' },
+        ];
+        if (out) win.el.animate(frames.reverse().map(({ offset, ...f }, i) => (i === 1 ? { ...f, offset: 0.55 } : f)), { duration: 320, easing: 'ease-out' });
+        else play(win, frames, 360);
+    }
+
+    // Drag the title bar to move, or an edge to resize.
+    function dragWindow(e, win, side) {
+        if (e.button || PHONE.matches || win.max) return;
+        const from = { ...win.box }, sx = e.clientX, sy = e.clientY;
+        const handle = e.currentTarget;
+        handle.setPointerCapture(e.pointerId);
+        const move = (ev) => {
+            const dx = ev.clientX - sx, dy = ev.clientY - sy, b = { ...from };
+            if (!side) { b.x += dx; b.y += dy; }
+            if (side.includes('e')) b.w = Math.max(MIN_W, from.w + dx);
+            if (side.includes('s')) b.h = Math.max(MIN_H, from.h + dy);
+            if (side.includes('w')) { b.w = Math.max(MIN_W, from.w - dx); b.x = from.x + from.w - b.w; }
+            if (side.includes('n')) {
+                b.h = clamp(from.h - dy, MIN_H, from.y + from.h - BAR);
+                b.y = from.y + from.h - b.h;
+            }
+            place(win, b);
+        };
+        const stop = () => {
+            handle.removeEventListener('pointermove', move);
+            handle.removeEventListener('pointerup', stop);
+            handle.removeEventListener('pointercancel', stop);
+        };
+        handle.addEventListener('pointermove', move);
+        handle.addEventListener('pointerup', stop);
+        handle.addEventListener('pointercancel', stop);
+    }
+
+    // --- Dock -----------------------------------------------------------
+    const dock = $('dock');
+    const addMirror = (btn) => {
+        const copy = btn.querySelector('svg').cloneNode(true);
+        copy.classList.add('mirror');
+        btn.querySelector('svg').after(copy);
+    };
+    dock.querySelectorAll('button').forEach(addMirror);
+
+    // Windows without a place of their own in the dock get one while they are open.
+    function drawDock() {
+        apps.forEach((win) => {
+            let btn = dock.querySelector(`[data-open="${win.id}"]`);
+            if (!btn && win.state !== 'closed') {
+                const li = document.createElement('li');
+                li.className = 'guest';
+                li.innerHTML = `<button type="button" data-open="${win.id}" aria-label="${win.title}">${use(win.icon)}<span class="tip" aria-hidden="true">${win.title}</span></button>`;
+                dock.append(li);
+                btn = li.firstChild;
+                addMirror(btn);
+            }
+            if (!btn) return;
+            if (win.state === 'closed' && btn.parentNode.className === 'guest') btn.parentNode.remove();
+            btn.classList.toggle('running', win.state !== 'closed');
+        });
+    }
+
+    // Icons grow as the pointer passes.
+    dock.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse' || PHONE.matches || reducedMotion.matches) return;
+        dock.classList.remove('settle');
+        dock.querySelectorAll('button').forEach((btn) => {
+            const r = btn.getBoundingClientRect();
+            const near = Math.max(0, 1 - Math.abs(e.clientX - (r.left + r.width / 2)) / 130);
+            btn.style.setProperty('--grow', (1 + 0.5 * near * near * (3 - 2 * near)).toFixed(3));
+        });
+    });
+    dock.addEventListener('pointerleave', () => {
+        dock.classList.add('settle');
+        dock.querySelectorAll('button').forEach((btn) => btn.style.removeProperty('--grow'));
+    });
+
+    // --- Desktop icons --------------------------------------------------
+    const icons = [...document.querySelectorAll('.icon')];
+    const moved = new Map();
+    let justDragged = false;
+
+    function placeIcon(icon, x, y) {
+        icon.style.setProperty('--x', `${clamp(x, 0, window.innerWidth - 96)}px`);
+        icon.style.setProperty('--y', `${clamp(y, 0, window.innerHeight - BAR - 100)}px`);
+    }
+
+    // Columns from the top left, clear of the menu button; the bin sits bottom right.
+    function layIcons() {
+        // On wide screens the first columns stand beside the dock, so they may reach lower.
+        const space = window.innerHeight - BAR - 28 - (window.innerWidth < 1000 ? DOCK : 14);
+        const rows = Math.max(1, Math.min(icons.length - 1, Math.floor(space / 88)));
+        const gap = Math.min(98, space / rows);
+        icons.forEach((icon, i) => {
+            const at = moved.get(icon);
+            if (at) placeIcon(icon, at.x, at.y);
+            else if (icon.dataset.open === 'bin') placeIcon(icon, window.innerWidth - 112, window.innerHeight - BAR - 108);
+            else placeIcon(icon, 12 + Math.floor(i / rows) * 102, 28 + (i % rows) * gap);
+        });
+    }
+
+    icons.forEach((icon) => {
+        const moveTo = (x, y) => { moved.set(icon, { x, y }); placeIcon(icon, x, y); };
+        icon.addEventListener('pointerdown', (e) => {
+            if (e.button || PHONE.matches) return;
+            const ox = icon.offsetLeft, oy = icon.offsetTop, sx = e.clientX, sy = e.clientY;
+            let dragging = false;
+            icon.setPointerCapture(e.pointerId);
+            const move = (ev) => {
+                const dx = ev.clientX - sx, dy = ev.clientY - sy;
+                if (!dragging && Math.hypot(dx, dy) < 6) return;
+                dragging = true;
+                icon.classList.add('dragging');
+                moveTo(ox + dx, oy + dy);
+            };
+            const stop = () => {
+                icon.classList.remove('dragging');
+                icon.removeEventListener('pointermove', move);
+                icon.removeEventListener('pointerup', stop);
+                icon.removeEventListener('pointercancel', stop);
+                justDragged = dragging;
+                setTimeout(() => { justDragged = false; });
+            };
+            icon.addEventListener('pointermove', move);
+            icon.addEventListener('pointerup', stop);
+            icon.addEventListener('pointercancel', stop);
+        });
+        icon.addEventListener('keydown', (e) => {
+            const step = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
+            if (!step || !e.shiftKey || PHONE.matches) return;
+            e.preventDefault();
+            moveTo(icon.offsetLeft + step[0], icon.offsetTop + step[1]);
+        });
+    });
+
+    // --- Main menu ------------------------------------------------------
+    const orb = $('orb'), menu = $('menu');
+    function toggleMenu(show, keepFocus) {
+        if (show === !menu.hidden) return;
+        menu.hidden = !show;
+        orb.setAttribute('aria-expanded', String(show));
+        if (show) menu.querySelector('button').focus({ preventScroll: true });
+        else if (!keepFocus) orb.focus({ preventScroll: true });
+    }
+    orb.addEventListener('click', () => toggleMenu(menu.hidden));
+    document.addEventListener('pointerdown', (e) => {
+        if (!menu.contains(e.target) && !orb.contains(e.target)) toggleMenu(false, true);
+    });
+    menu.addEventListener('focusout', (e) => {
+        if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== orb) toggleMenu(false, true);
+    });
+    menu.addEventListener('keydown', (e) => {
+        const items = [...menu.querySelectorAll('button, a')];
+        const i = items.indexOf(document.activeElement);
+        const to = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: items.length - 1 }[e.key];
+        if (to === undefined) return;
+        e.preventDefault();
+        items[(to + items.length) % items.length].focus();
+    });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) toggleMenu(false, true); });
+    $('show-desktop').addEventListener('click', () => {
+        toggleMenu(false);
+        [...order].reverse().forEach(minimise);
+        orb.focus({ preventScroll: true });
+    });
+
+    // --- Quick CV: the same sections as one plain page --------------------
+    function showPlain(on) {
+        root.classList.toggle('plain', on);
+        sync();
+        window.scrollTo(0, 0);
+        if (on) $('leave-plain').focus({ preventScroll: true });
+        else {
+            layAll();
+            const front = order[order.length - 1];
+            (front ? front.el : orb).focus({ preventScroll: true });
+        }
+    }
+    $('leave-plain').addEventListener('click', () => showPlain(false));
+
+    // --- Anything marked data-open opens a window -------------------------
+    document.addEventListener('click', (e) => {
+        const link = e.target.closest('[data-open]');
+        if (!link) return;
+        e.preventDefault();
+        if (justDragged) return;
+        const id = link.dataset.open, win = apps.get(id);
+        const inMenu = menu.contains(link);
+        if (inMenu) toggleMenu(false, true);
+        // A dock icon also puts its front window away, like a taskbar button.
+        if (dock.contains(link) && win && win.state === 'open' && order[order.length - 1] === win) minimise(win);
+        else open(id, inMenu ? orb : link);
+    });
+
+    // --- Escape ---------------------------------------------------------
+    // Close the top thing first: menu, then front window, then the Quick CV
+    // page. With nothing left to close, the key goes on to the room (below).
+    // Must be registered before the room's listener.
+    document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || e.defaultPrevented) return;
+        if (e.repeat) { e.preventDefault(); return; } // holding the key must not fall through to the room
+        if (!menu.hidden) toggleMenu(false);
+        else if (root.classList.contains('plain')) showPlain(false);
+        else if (order.length) close(order[order.length - 1]);
+        else return;
+        e.preventDefault();
+    });
 
     // --- Framed inside Rohan's Room -------------------------------------
     // Keys pressed in here never reach the page that frames this one, so
@@ -34,317 +401,46 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    // --- Toast ----------------------------------------------------------
-    const toast = document.getElementById('toast');
+    // --- Copy email (falls back to the mail app) -------------------------
+    const toast = $('toast');
     let toastTimer;
     function showToast(message) {
         toast.textContent = message;
-        toast.classList.remove('hidden');
+        toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
     }
-
-    // --- Copy email (falls back to the mail app) -------------------------
-    const copyEmailBtn = document.getElementById('copy-email-btn');
-    copyEmailBtn.addEventListener('click', (e) => {
-        if (!navigator.clipboard || !navigator.clipboard.writeText) return; // let mailto: work
-        e.preventDefault();
-        navigator.clipboard.writeText(EMAIL)
-            .then(() => showToast('Email copied to clipboard!'))
-            .catch(() => { window.location.href = `mailto:${EMAIL}`; });
-    });
-
-    // --- Starfield ------------------------------------------------------
-    const stars = createStarfield(document.getElementById('stars'), reducedMotion, mobile);
-
-    // --- 3D folded scroll ----------------------------------------------
-    // #center-fold is the real, native scroll container. The top and bottom
-    // folds are decorative mirrors (aria-hidden, inert) that follow its
-    // scrollTop: via a CSS scroll-driven animation where supported (runs on
-    // the compositor with the scroll), otherwise via one rAF per scroll.
-    const centerFold = document.getElementById('center-fold');
-    const centerContent = document.getElementById('center-content');
-    document.getElementById('top-content').innerHTML = centerContent.innerHTML;
-    document.getElementById('bottom-content').innerHTML = centerContent.innerHTML;
-
-    const mirrors = document.querySelectorAll('.foldTop .fold-content, .foldBottom .fold-content');
-    const progressFill = document.querySelector('.progress-fill');
-    const useTimeline = window.CSS && CSS.supports
-        && CSS.supports('animation-timeline: scroll()')
-        && CSS.supports('timeline-scope: --fold');
-    if (useTimeline) document.documentElement.classList.add('sda');
-    let maxScroll = 0;
-
-    function measure() {
-        maxScroll = Math.max(0, centerFold.scrollHeight - centerFold.clientHeight);
-        document.documentElement.style.setProperty('--max-scroll', `${maxScroll}px`);
-        render();
-    }
-
-    function render() {
-        // Clamp: iOS rubber-band overscroll can report out-of-range values.
-        const y = Math.max(0, Math.min(centerFold.scrollTop, maxScroll));
-        if (!useTimeline) {
-            const t = `translate3d(0, ${-y}px, 0)`;
-            mirrors.forEach((el) => { el.style.transform = t; });
-            progressFill.style.transform = `scaleY(${maxScroll ? y / maxScroll : 0})`;
-        }
-        stars.onScroll(y);
-    }
-
-    let ticking = false;
-    centerFold.addEventListener('scroll', () => {
-        if (ticking) return;
-        ticking = true;
-        requestAnimationFrame(() => {
-            ticking = false;
-            render();
-        });
-    }, { passive: true });
-
-    // Phones fire resizes as the address bar moves; only a width change (or
-    // a big height change) alters the scroll range. The folds use dvh there.
-    let lastW = window.innerWidth, lastH = window.innerHeight;
-    window.addEventListener('resize', () => {
-        const w = window.innerWidth, h = window.innerHeight;
-        if (mobile.matches && w === lastW && Math.abs(h - lastH) <= 150) return;
-        lastW = w;
-        lastH = h;
-        measure();
-    });
-    window.addEventListener('load', measure);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
-    if ('ResizeObserver' in window) {
-        const ro = new ResizeObserver(measure);
-        ro.observe(centerContent);
-        ro.observe(centerFold);
-    }
-
-    // The page itself does not scroll, so input that lands outside the
-    // centre fold (mirror strips, margins) is passed on to it.
-    const outside = (target) => !centerFold.contains(target);
-
-    window.addEventListener('wheel', (e) => {
-        if (e.ctrlKey || e.defaultPrevented || !outside(e.target)) return;
-        const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? centerFold.clientHeight : 1;
-        e.preventDefault();
-        centerFold.scrollBy({ top: e.deltaY * unit, behavior: 'instant' });
-    }, { passive: false });
-
-    // Touch on the strips: passive listeners (they never block native
-    // scrolling of the fold), with a short glide on release.
-    let touchY = null, touchT = 0, velocity = 0;
-    window.addEventListener('touchstart', (e) => {
-        touchY = e.touches.length === 1 && outside(e.target) ? e.touches[0].clientY : null;
-        touchT = performance.now();
-        velocity = 0;
-    }, { passive: true });
-    window.addEventListener('touchmove', (e) => {
-        if (touchY === null) return;
-        const y = e.touches[0].clientY, now = performance.now();
-        const dy = touchY - y;
-        centerFold.scrollTop += dy;
-        velocity = dy / Math.max(1, now - touchT);
-        touchY = y;
-        touchT = now;
-    }, { passive: true });
-    window.addEventListener('touchend', () => {
-        if (touchY === null) return;
-        touchY = null;
-        if (Math.abs(velocity) > 0.2 && performance.now() - touchT < 100) {
-            centerFold.scrollBy({ top: velocity * 300, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-        }
-    }, { passive: true });
-
-    // Keyboard: when nothing inside the fold has focus, the browser has no
-    // scroller to send Space/arrows/PageDown to, so route them to the fold.
-    const keySteps = {
-        ArrowDown: () => 40, ArrowUp: () => -40,
-        PageDown: () => centerFold.clientHeight * 0.85, PageUp: () => -centerFold.clientHeight * 0.85,
-        ' ': (e) => (e.shiftKey ? -1 : 1) * centerFold.clientHeight * 0.85,
-        Home: () => -Infinity, End: () => Infinity,
-    };
-    document.addEventListener('keydown', (e) => {
-        if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
-        const t = e.target;
-        const free = t === document.body || t === document.documentElement
-            || (t.tagName === 'A' && outside(t));
-        if (!free) return;
-        const step = keySteps[e.key];
-        if (!step) return;
-        e.preventDefault();
-        const d = step(e);
-        const behavior = reducedMotion.matches ? 'instant' : 'smooth';
-        if (d === Infinity || d === -Infinity) centerFold.scrollTo({ top: d > 0 ? maxScroll : 0, behavior });
-        else centerFold.scrollBy({ top: d, behavior });
-    });
-
-    // Keyboard focus: bring the focused element to the middle of the
-    // centre fold, where the text is flat and readable.
-    centerContent.addEventListener('focusin', (e) => {
-        const el = e.target;
-        requestAnimationFrame(() => {
-            const offset = el.getBoundingClientRect().top - centerContent.getBoundingClientRect().top;
-            const target = offset - centerFold.clientHeight / 2 + el.offsetHeight / 2;
-            centerFold.scrollTo({
-                top: Math.max(0, Math.min(maxScroll, target)),
-                behavior: reducedMotion.matches ? 'instant' : 'smooth',
-            });
+    document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const email = btn.dataset.copy;
+            const mail = () => { window.location.href = `mailto:${email}`; };
+            if (!navigator.clipboard || !navigator.clipboard.writeText) return mail();
+            navigator.clipboard.writeText(email).then(() => showToast('Email copied to clipboard!')).catch(mail);
         });
     });
 
-    // --- Exhaust trail --------------------------------------------------
-    createTrail(document.getElementById('trail'), finePointer, reducedMotion);
+    // --- Clock (the visitor's own time) -----------------------------------
+    const clock = $('clock');
+    function tick() {
+        const now = new Date();
+        const day = now.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        clock.textContent = `${day}  ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
+        setTimeout(tick, 60000 - (now % 60000) + 50);
+    }
+    tick();
 
-    measure();
+    // --- Start ------------------------------------------------------------
+    function layAll() {
+        layIcons();
+        apps.forEach((win) => { if (win.box) place(win, win.box); });
+    }
+    window.addEventListener('resize', layAll);
+    PHONE.addEventListener('change', () => { layAll(); sync(); });
+    layIcons();
+    sync();
+
+    // A link such as …/CVProfile/#experience or #quick opens straight there.
+    const wanted = window.location.hash.slice(1);
+    if (wanted === 'quick' || apps.has(wanted)) open(wanted);
+    else if (!PHONE.matches) open('about');
 });
-
-// On mobile the starfield is static: half the stars, DPR 1, no twinkle loop,
-// redrawn only on a width change and (throttled to 30fps) for parallax.
-function createStarfield(canvas, reducedMotion, mobile) {
-    const ctx = canvas.getContext('2d');
-    const MOBILE_FRAME = 1000 / 30;
-    let w = 0, h = 0, dpr = 1, list = [], scrollY = 0, rafId = 0;
-    let lastDraw = 0, trailing = 0, builtWidth = 0;
-
-    function build() {
-        dpr = mobile.matches ? 1 : Math.min(window.devicePixelRatio || 1, 2);
-        builtWidth = window.innerWidth;
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        const count = Math.round((w * h) / (mobile.matches ? 13000 : 6500));
-        list = Array.from({ length: count }, () => {
-            const big = Math.random() < 0.08;
-            return {
-                x: Math.random() * w,
-                y: Math.random() * h,
-                r: big ? 0.9 + Math.random() * 0.3 : 0.3 + Math.random() * 0.6,
-                color: big ? '#fff6c4' : '#ffffff',
-                depth: 0.05 + Math.random() * 0.25,
-                base: 0.35 + Math.random() * 0.5,
-                speed: 0.0004 + Math.random() * 0.0012,
-                phase: Math.random() * Math.PI * 2,
-            };
-        });
-    }
-
-    function draw(time) {
-        lastDraw = performance.now();
-        ctx.clearRect(0, 0, w, h);
-        const animate = !reducedMotion.matches;
-        for (const s of list) {
-            let y = (s.y - scrollY * s.depth) % h;
-            if (y < 0) y += h;
-            const twinkle = animate ? 0.3 * Math.sin(time * s.speed + s.phase) : 0;
-            ctx.globalAlpha = Math.max(0.1, Math.min(1, s.base + twinkle));
-            ctx.fillStyle = s.color;
-            ctx.beginPath();
-            ctx.arc(s.x, y, s.r, 0, Math.PI * 2);
-            ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-    }
-
-    function loop(time) {
-        draw(time);
-        rafId = requestAnimationFrame(loop);
-    }
-
-    function start() {
-        cancelAnimationFrame(rafId);
-        rafId = 0;
-        if (mobile.matches || reducedMotion.matches || document.hidden) {
-            draw(0);
-        } else {
-            rafId = requestAnimationFrame(loop);
-        }
-    }
-
-    build();
-    start();
-    window.addEventListener('resize', () => {
-        // Mobile: ignore the address bar's height changes; rebuild on width only.
-        if (mobile.matches && window.innerWidth === builtWidth) return;
-        build();
-        if (!rafId) draw(0);
-    });
-    document.addEventListener('visibilitychange', start);
-    if (reducedMotion.addEventListener) reducedMotion.addEventListener('change', start);
-    if (mobile.addEventListener) mobile.addEventListener('change', () => { build(); start(); });
-
-    return {
-        onScroll(y) {
-            scrollY = y;
-            if (rafId) return;
-            if (!mobile.matches) { draw(0); return; } // static mode only redraws on scroll
-            // Mobile: parallax redraws at most 30 times a second, plus one
-            // trailing draw so the stars land where the scroll stopped.
-            const wait = MOBILE_FRAME - (performance.now() - lastDraw);
-            if (wait <= 0) { clearTimeout(trailing); trailing = 0; draw(0); return; }
-            if (!trailing) trailing = setTimeout(() => { trailing = 0; draw(0); }, wait);
-        },
-    };
-}
-
-function createTrail(canvas, finePointer, reducedMotion) {
-    const ctx = canvas.getContext('2d');
-    const MAX = 160;
-    const LIFE = 30;
-    let particles = [];
-    let rafId = 0;
-    let dpr = 1, w = 0, h = 0;
-
-    const enabled = () => finePointer.matches && !reducedMotion.matches;
-
-    function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.round(w * dpr);
-        canvas.height = Math.round(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function step() {
-        ctx.clearRect(0, 0, w, h);
-        particles = particles.filter((p) => ++p.age < LIFE);
-        for (const p of particles) {
-            const t = p.age / LIFE;
-            p.x += p.vx;
-            p.y += p.vy;
-            // yellow-white (255,246,196) → orange (255,122,26)
-            const g = Math.round(246 - 124 * t);
-            const b = Math.round(196 - 170 * t);
-            ctx.globalAlpha = 1 - t;
-            ctx.fillStyle = `rgb(255,${g},${b})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, Math.max(0.2, p.r * (1 - t)), 0, Math.PI * 2);
-            ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-        rafId = particles.length ? requestAnimationFrame(step) : 0;
-    }
-
-    window.addEventListener('pointermove', (e) => {
-        if (e.pointerType !== 'mouse' || !enabled()) return;
-        const n = 1 + Math.floor(Math.random() * 4);
-        for (let i = 0; i < n; i++) {
-            particles.push({
-                x: e.clientX + 12 + (Math.random() - 0.5) * 3,
-                y: e.clientY + 12 + (Math.random() - 0.5) * 3,
-                vx: 0.3 + Math.random() * 0.6,
-                vy: 0.3 + Math.random() * 0.6,
-                r: 1 + Math.random() * 1.6,
-                age: 0,
-            });
-        }
-        if (particles.length > MAX) particles.splice(0, particles.length - MAX);
-        if (!rafId) rafId = requestAnimationFrame(step);
-    }, { passive: true });
-
-    window.addEventListener('resize', resize);
-    resize();
-}
