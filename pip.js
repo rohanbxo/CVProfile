@@ -76,7 +76,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const small = Math.min(66, W - right.right - 6);
             if (small >= 36 && right.top > 56) {
                 pip.style.setProperty('--s', `${small}px`);
-                return { x: right.right + 3, y: Math.max(50, right.top + right.height / 2 - small * 0.6) };
+                return { x: right.right + 3, y: Math.max(60, right.top + right.height / 2 - small * 0.6) };
             }
         }
         return null; // nowhere to go: step out of sight for now
