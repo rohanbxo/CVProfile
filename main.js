@@ -21,8 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // --- Framed inside Rohan's Room -------------------------------------
     // Keys pressed in here never reach the page that frames this one, so
     // pass Escape up to it ("back to the room"). Only when framed, and only
-    // to the room itself (its live address, and local development).
-    const ROOM_ORIGINS = ['https://rohans-room.rohanburugapalli.workers.dev', 'http://localhost:5173'];
+    // to the room itself (its addresses, and local development).
+    const ROOM_ORIGINS = ['https://beerohan.com', 'https://rohans-room.rohanburugapalli.workers.dev', 'http://localhost:5173'];
     if (window.parent !== window) {
         const framedBy = window.location.ancestorOrigins && window.location.ancestorOrigins[0]
             || (document.referrer && new URL(document.referrer).origin);
