@@ -8,6 +8,8 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step.
 - The CV text is in `index.html`, once. Each `<section class="app">` is a window on the desktop and a chapter of the plain Quick CV page (`#quick`). Without JavaScript the page shows as that plain page.
 - `data-material` (`felt`, `leather`, `steel` or `glass`) is what the window's paper lies on.
 - `data-title`, `data-icon`, `data-w` and `data-h` on a section set its window's title, icon and first size.
+- Some windows hold an object instead of paper (badge, page, envelope, certificate). Their styles are together in part 8 of `style.css`.
+- `assets/cv-page.webp` is a picture of the PDF. When the PDF changes, make it again: `pdftoppm -r 110 -png BurugapalliRohan.pdf page`, then save it 440 pixels wide as WebP.
 - Any button or link with `data-open="<section id>"` opens that window. `…/CVProfile/#experience` opens straight to one.
 - Phones get a home screen and full-screen windows.
 - The start-up screen takes about a second, and any key or tap skips it.
@@ -18,7 +20,7 @@ Plain HTML, CSS and JavaScript. No frameworks, no build step.
 - `main.js`: windows, dock, icons, menu, start-up screen, Escape
 - `pip.js`: Pip, the glass orb who lives on the desktop. Pip stays below the windows and rests only on free spots; visitors can hide Pip from the main menu. The lines Pip says are at the top.
 - `assets/`: icons, Pip's layers, textures, wallpaper, font (Open Sans, SIL Open Font License) and favicon
-- `design/`: the sources of the pictures: `icons.py` (3D models, rendered with Blender), `characters.py` (Pip; `--parts` renders the layers), `textures.html` and `wallpaper.html`. The site doesn't load these.
+- `design/`: the sources of the pictures: `icons.py` (3D models, rendered with Blender), `characters.py` (Pip; `--parts` renders the layers), `clouds.py`, `textures.html` and `wallpaper.html`. The site doesn't load these.
 - `BurugapalliRohan.pdf`: the full CV
 
 ## Must not break

@@ -86,11 +86,11 @@
 
     <!-- The CV itself. Each section is a window on the desktop and a chapter of the Quick CV page. -->
     <main id="windows">
-        <section class="app" id="about" data-material="felt" data-title="About Me" data-icon="about" data-w="640" data-h="388">
+        <section class="app" id="about" data-material="felt" data-title="About Me" data-icon="about" data-w="664" data-h="436">
             <div class="app-body">
                 <div class="sheet">
                     <header class="hello">
-                        <img class="hello-icon" src="assets/icons/about.webp" width="120" height="120" alt="" draggable="false">
+                        <svg class="id-photo" viewBox="0 0 60 72" aria-hidden="true"><circle cx="30" cy="27" r="13"/><path d="M5 72c0-19 10-28 25-28s25 9 25 28z"/></svg>
                         <div>
                             <h1>Rohan Burugapalli</h1>
                             <p class="role">AI/ML Engineer</p>
@@ -161,7 +161,7 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="projects" data-material="glass" data-title="Projects" data-icon="projects" data-w="600" data-h="350" data-status="3 items">
+        <section class="app" id="projects" data-material="glass" data-title="Projects" data-icon="projects" data-w="620" data-h="314" data-status="3 items">
             <div class="app-body">
                 <div class="sheet">
                     <h2>Projects</h2>
@@ -220,7 +220,7 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="evalharness" data-material="steel" data-title="EvalHarness" data-icon="eval" data-w="640" data-h="500" data-parent="projects">
+        <section class="app" id="evalharness" data-material="steel" data-title="EvalHarness" data-icon="eval" data-w="640" data-h="432" data-parent="projects">
             <div class="app-body">
                 <div class="sheet">
                     <article class="entry">
@@ -239,7 +239,7 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="skills" data-material="steel" data-title="Skills" data-icon="skills" data-w="640" data-h="540">
+        <section class="app" id="skills" data-material="steel" data-title="Skills" data-icon="skills" data-w="780" data-h="640">
             <div class="app-body">
                 <div class="sheet">
                     <h2>Technical skills</h2>
@@ -262,7 +262,7 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="education" data-material="leather" data-title="Education" data-icon="education" data-w="580" data-h="300">
+        <section class="app" id="education" data-material="leather" data-title="Education" data-icon="education" data-w="600" data-h="346">
             <div class="app-body">
                 <div class="sheet">
                     <h2>Education</h2>
@@ -278,12 +278,15 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="cv" data-material="felt" data-title="My CV" data-icon="cv" data-w="480" data-h="270">
+        <section class="app" id="cv" data-material="felt" data-title="My CV" data-icon="cv" data-w="560" data-h="394">
             <div class="app-body">
                 <div class="sheet">
                     <h2>My CV</h2>
                     <div class="hello">
-                        <img class="hello-icon" src="assets/icons/cv.webp" width="120" height="120" alt="" draggable="false">
+                        <a class="cv-page" href="BurugapalliRohan.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                            <img src="assets/cv-page.webp" width="440" height="569" alt="" fetchpriority="low" draggable="false">
+                            <svg viewBox="0 0 20 52"><path d="M14 14v26a5 5 0 0 1-10 0V10a4 4 0 0 1 8 0v27"/></svg>
+                        </a>
                         <div>
                             <p class="file">BurugapalliRohan.pdf</p>
                             <p class="actions">
@@ -295,12 +298,11 @@
                 </div>
             </div>
         </section>
-        <section class="app" id="contact" data-material="felt" data-title="Contact" data-icon="contact" data-w="600" data-h="270">
+        <section class="app" id="contact" data-material="felt" data-title="Contact" data-icon="contact" data-w="620" data-h="292">
             <div class="app-body">
                 <div class="sheet">
                     <h2>Contact</h2>
                     <div class="hello">
-                        <img class="hello-icon" src="assets/icons/contact.webp" width="120" height="120" alt="" draggable="false">
                         <div>
                             <p class="mail"><a href="mailto:rohanburugapalli@gmail.com">rohanburugapalli@gmail.com</a> <button type="button" class="gel small" data-copy="rohanburugapalli@gmail.com">Copy</button></p>
                             <p class="actions">
@@ -308,11 +310,12 @@
                                 <a class="gel" href="https://github.com/rohanbxo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
                             </p>
                         </div>
+                        <div class="stamp" aria-hidden="true"><img src="assets/icons/daybreak.webp" width="120" height="120" alt="" draggable="false"></div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="app" id="bin" data-material="glass" data-title="Recycle Bin" data-icon="bin" data-w="500" data-h="330" data-status="1 item">
+        <section class="app" id="bin" data-material="glass" data-title="Recycle Bin" data-icon="bin" data-w="520" data-h="300" data-status="1 item">
             <div class="app-body">
                 <div class="sheet">
                     <div class="hello">

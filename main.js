@@ -53,6 +53,19 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // On the desktop each skill is a little keycap; the commas stay for the plain page.
+    document.querySelectorAll('.skills dd').forEach((dd) => {
+        const names = dd.textContent.split(/, (?![^(]*\))/);
+        dd.replaceChildren(...names.flatMap((name, i) => {
+            const key = document.createElement('span'), comma = document.createElement('span');
+            key.className = 'key';
+            key.textContent = name;
+            comma.className = 'comma';
+            comma.textContent = ', ';
+            return i < names.length - 1 ? [key, comma] : [key];
+        }));
+    });
+
     // Tells Pip (pip.js) that windows opened, closed or moved.
     const changed = () => document.dispatchEvent(new Event('desk:change'));
 
@@ -74,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return {
             w, h,
             x: clamp((W - w) / 2 - 40 + step, 20, W - w - 20),
-            y: BAR + clamp((room - h) * 0.4 - 20 + step, 8, room - h - 8),
+            y: BAR + clamp((room - h) * 0.46 - 20 + step, 8, room - h - 8),
         };
     }
 

@@ -13,21 +13,8 @@ let seed = 11;
 const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const range = (a, b) => a + (b - a) * rnd();
 
-// A cloud is a heap of soft puffs on a flat base: blue-grey ones below, lit ones above.
-function cloud(cx, cy, w, h, opacity) {
-    let shade = '', lit = '', glow = '';
-    for (let i = 0; i < 46; i++) {
-        const t = range(-1, 1);
-        const top = Math.pow(1 - t * t, 0.7);
-        const r = h * range(0.16, 0.36) * (0.45 + top * 0.75);
-        const x = cx + t * w * 0.5;
-        const y = cy - rnd() * top * h * 0.72 - r * 0.3;
-        shade += `<circle cx="${x}" cy="${y + r * 0.2}" r="${r}"/>`;
-        lit += `<circle cx="${x}" cy="${y}" r="${r * 0.96}" fill="url(#puff)"/>`;
-        if (i % 3 === 0) glow += `<circle cx="${x + r * 0.2}" cy="${y - r * 0.3}" r="${r * 0.5}"/>`;
-    }
-    return `<g opacity="${opacity}" filter="url(#wisp)"><g fill="#a9d3f0" opacity=".75">${shade}</g>${lit}<g fill="#fff" opacity=".75">${glow}</g></g>`;
-}
+// The clouds are rendered by clouds.py. (x, y) is the middle of a cloud's flat base.
+const cloud = (name, x, y, w, opacity, flip) => `<image href="clouds/${name}.webp" width="${w}" height="${w}" x="${-w / 2}" y="${-w}" preserveAspectRatio="xMidYMax meet" opacity="${opacity}" transform="translate(${x} ${y}) scale(${flip ? -1 : 1} 1)"/>`;
 
 function blades(x0, x1, y, n, height, color) {
     let d = '';
@@ -55,14 +42,12 @@ document.body.innerHTML = `
         <stop offset="0" stop-color="#0d72c9"/><stop offset=".35" stop-color="#2f9fe9"/><stop offset=".72" stop-color="#8fd6f8"/><stop offset="1" stop-color="#e9fbff"/>
     </linearGradient>
     <radialGradient id="sun"><stop offset="0" stop-color="#fff"/><stop offset=".09" stop-color="#fffdf0"/><stop offset=".2" stop-color="#fff3c2" stop-opacity=".75"/><stop offset=".5" stop-color="#ffe9b0" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-    <radialGradient id="puff" cx=".52" cy=".25" r=".75"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#d3ebfa" stop-opacity=".25"/></radialGradient>
     <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6f7ff"/><stop offset=".16" stop-color="#67d0ee"/><stop offset=".6" stop-color="#1b9bd0"/><stop offset="1" stop-color="#0b74ab"/></linearGradient>
     <linearGradient id="far" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5dfc0"/><stop offset="1" stop-color="#63bd9f"/></linearGradient>
     <linearGradient id="mid" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="#c9f06b"/><stop offset=".35" stop-color="#7fd03a"/><stop offset="1" stop-color="#2f962c"/></linearGradient>
     <linearGradient id="near" x1=".1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8f77a"/><stop offset=".22" stop-color="#8ddb3c"/><stop offset=".65" stop-color="#3aa52b"/><stop offset="1" stop-color="#157028"/></linearGradient>
     <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#d8fbff" stop-opacity="0"/></linearGradient>
     <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient>
-    <filter id="wisp" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".011" numOctaves="5" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="70" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="5"/></filter>
     <filter id="cirrus" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".0012 .008" numOctaves="5" seed="9"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.6 0 0 0 -1.25"/></filter>
     <filter id="grass" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".09 .025" numOctaves="3" seed="3"/><feColorMatrix values="0 0 0 0 .05  0 0 0 0 .3  0 0 0 0 .05  0 1.8 0 0 -.75"/><feComposite in2="SourceGraphic" operator="in"/></filter>
     <filter id="ripple" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .07" numOctaves="3" seed="5"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  2.4 0 0 0 -1.15"/><feComposite in2="SourceGraphic" operator="in"/></filter>
@@ -82,11 +67,8 @@ document.body.innerHTML = `
     ${[-68, -46, -27, -9, 12, 31, 52, 71].map((a, i) => `<path d="M-6 0L${-34 - i % 3 * 16}-1100H${34 + i % 3 * 16}L6 0Z" fill="url(#ray)" transform="rotate(${a})" opacity="${0.35 + i % 2 * 0.25}"/>`).join('')}
 </g>
 <circle cx="1730" cy="1060" r="900" fill="url(#sun)"/>
-${cloud(520, 560, 900, 330, 0.96)}
-${cloud(2210, 500, 760, 270, 0.95)}
-${cloud(1330, 330, 420, 120, 0.75)}
-${cloud(1180, 905, 620, 110, 0.7)}
-${cloud(2330, 930, 560, 120, 0.7)}
+${phone ? cloud('wide', 1850, 470, 560, 1) + cloud('far', 1480, 860, 330, 0.75) + cloud('small', 1980, 985, 300, 0.75, true)
+        : cloud('far', 2330, 975, 460, 0.75, true) + cloud('small', 1180, 905, 440, 0.8, true) + cloud('small', 1350, 330, 460, 0.92) + cloud('big', 520, 690, 900, 1) + cloud('wide', 2150, 590, 780, 1)}
 <path d="M-10 1082C240 1010 420 1018 700 1062S1180 1050 1420 1082H-10Z" fill="url(#far)" opacity=".85"/>
 <path d="M2020 1082C2200 1016 2380 1000 2570 1030V1082Z" fill="url(#far)" opacity=".85"/>
 <rect y="1080" width="2560" height="520" fill="url(#water)"/>
